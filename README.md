@@ -20,14 +20,16 @@ guide to the underlying mathematical concepts.
 |---|---|---|
 | [RSA Breaker](./rsa-breaker/) | RSA modulus factorization and mathematical analysis | 1.0 |
 
-## Documentation
+## Practice with These Tools
 
-### RSA Breaker
+Develop your cryptographic problem-solving skills through
+guided exercises and CTF-style challenges.
 
-- [Installation and User Guide](./rsa-breaker/README.md)
-- [The Mathematics Behind RSA](./rsa-breaker/RSA_Mathematics.md)
-- [Python Source Code](./rsa-breaker/rsa_breaker.py)
+Learn to identify mathematical problems, select appropriate
+tools, interpret results, and combine multiple tools to
+solve more complex cryptography challenges.
 
+[Explore the Practice Labs](./practice-with-these-tools/README.md)
 
 ## Troubleshooting and Technical Guides
 
