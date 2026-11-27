@@ -1041,6 +1041,136 @@ it must not be assumed without verification.
 
 The program deliberately does not assume an exponent.
 
+
+### Analyzing RSA When the Prime Factors Are Known
+
+RSA Breaker v1.1 supports two different mathematical
+approaches depending on the information available.
+
+| Mode | Known Information | Mathematical Operation |
+|---|---|---|
+| Mode 1 | n | Integer factorization |
+| Mode 2 | p and q | Multiplication and prime validation |
+
+#### Approach 1: Recovering Unknown Prime Factors
+
+Suppose the public modulus is:
+
+$$n=31243$$
+
+We must recover two distinct primes satisfying:
+
+$$n=pq$$
+
+Integer factorization produces:
+
+$$31243=157 \times 199$$
+
+Therefore:
+
+    p = 157
+    q = 199
+
+Once these values are available, we can calculate
+Euler's totient and Carmichael's function.
+
+#### Approach 2: Calculating a Modulus from Known Primes
+
+Suppose the prime factors are already available:
+
+    p = 157
+    q = 199
+
+There is no need to perform integer factorization.
+
+Instead, calculate:
+
+$$n=pq$$
+
+$$n=157 \times 199$$
+
+$$n=31243$$
+
+Both approaches provide the same mathematical parameters.
+
+$$\varphi(n)=(157-1)(199-1)=30888$$
+
+$$\lambda(n)=\mathrm{lcm}(156,198)=5148$$
+
+#### Comparing Computational Difficulty
+
+| Operation | Computational Difficulty |
+|---|---|
+| Multiplying two known primes | Relatively efficient |
+| Recovering two unknown large primes | Potentially extremely difficult |
+| Calculating Euler's totient from known primes | Relatively efficient |
+| Calculating Carmichael's function from known primes | Relatively efficient |
+
+This difference illustrates the mathematical security
+assumption underlying RSA.
+
+The public modulus may be distributed openly, but the
+prime factors must remain secret.
+
+#### Visualizing Both Approaches
+
+```mermaid
+flowchart TD
+    A["RSA Mathematical Analysis"] --> B["Known n"]
+    A --> C["Known p and q"]
+    B --> D["Integer factorization"]
+    C --> E["Multiplication"]
+    D --> F["Known n, p and q"]
+    E --> F
+    F --> G["Euler's totient"]
+    F --> H["Carmichael's function"]
+```
+
+#### Python Implementation
+
+When the prime factors are known:
+
+```python
+from math import lcm
+from sympy import isprime
+
+p = 157
+q = 199
+
+if isprime(p) and isprime(q) and p != q:
+    n = p * q
+    phi = (p - 1) * (q - 1)
+    lam = lcm(p - 1, q - 1)
+
+    print("Modulus:", n)
+    print("Euler's totient:", phi)
+    print("Carmichael's function:", lam)
+else:
+    print("Two distinct prime numbers are required.")
+```
+
+Expected output:
+
+    Modulus: 31243
+    Euler's totient: 30888
+    Carmichael's function: 5148
+
+#### Selecting the Correct Mode
+
+When solving a cryptography challenge, first identify
+which mathematical information is available.
+
+Do not attempt an expensive factorization operation
+if the original prime factors have already been provided.
+
+Selecting an efficient mathematical approach is an
+important part of cryptographic analysis.
+
+For instructions on using both modes, see:
+
+[RSA Breaker User Guide](./README.md)
+
+
 ---
 
 ## 19. Computational Complexity
@@ -1365,10 +1495,11 @@ TryHackMe — Cryptography Basics
 https://tryhackme.com/r/room/cryptographybasics
 
 ---
-
 [Return to RSA Breaker](./README.md)
 
-[Return to Cryptography Tools](../README.md)
+[Return to RSA Cryptography](../README.md)
+
+[Return to Cryptography Tools](../../README.md)
 
 **Author:** GhostParticle404
 
