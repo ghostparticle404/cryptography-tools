@@ -33,9 +33,7 @@ RSA Breaker is an educational Python command-line tool
 that attempts to recover the prime factors of an RSA
 public modulus.
 
-The program requires only one input:
-
-**The RSA modulus (n).**
+The program requires only one input: **The RSA modulus (n).**
 
 If factorization succeeds, the program recovers the two
 prime factors and calculates mathematical values relevant
@@ -155,11 +153,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-An activated environment will normally display:
-
-    (.venv)
-
-at the beginning of the terminal prompt.
+An activated environment will normally display: (.venv) at the beginning of the terminal prompt.
 
 ### Step 4: Install dependencies
 
@@ -208,9 +202,7 @@ The following test was successfully performed on
 November 27, 2026, using the RSA example from
 TryHackMe's Public Key Cryptography Basics room.
 
-Input:
-
-    n = 31243
+Input: n = 31243
 
 Actual terminal output:
 
@@ -404,12 +396,9 @@ that a modulus is cryptographically secure.
 ### Externally Managed Environment
 
 Some Python installations prevent global package
-installation and display:
+installation and display: error: externally-managed-environment
 
-    error: externally-managed-environment
-
-Create and activate a virtual environment before
-installing SymPy.
+Create and activate a [Python virtual environment](../troubleshooting/Python_Virtual_Environments.md) before installing SymPy.
 
 Do not disable system protections merely to install
 this project's dependency.
