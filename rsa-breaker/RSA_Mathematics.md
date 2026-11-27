@@ -399,19 +399,19 @@ Multiples of 6:
 
 The smallest shared positive multiple is 12.
 
-$$\operatorname{lcm}(4,6)=12$$
+$$\mathrm{lcm}(4,6)=12$$
 
 The relationship between GCD and LCM is:
 
-$$\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)}$$
+$$\mathrm{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)}$$
 
 Using our RSA example:
 
 $$\gcd(156,198)=6$$
 
-$$\operatorname{lcm}(156,198)=\frac{30888}{6}$$
+$$\mathrm{lcm}(156,198)=\frac{30888}{6}$$
 
-$$\operatorname{lcm}(156,198)=5148$$
+$$\mathrm{lcm}(156,198)=5148$$
 
 ### Python Example
 
@@ -440,11 +440,11 @@ $$a^k \equiv 1 \pmod n$$
 
 For an RSA modulus composed of two distinct primes:
 
-$$\lambda(n)=\operatorname{lcm}(p-1,q-1)$$
+$$\lambda(n)=\mathrm{lcm}(p-1,q-1)$$
 
 Using our example:
 
-$$\lambda(n)=\operatorname{lcm}(156,198)$$
+$$\lambda(n)=\mathrm{lcm}(156,198)$$
 
 $$\lambda(n)=5148$$
 
