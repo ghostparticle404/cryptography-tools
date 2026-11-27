@@ -32,9 +32,7 @@
 21. [Modern RSA Security](#21-modern-rsa-security)
 22. [Quantum Computing](#22-quantum-computing)
 23. [Python Mathematics Reference](#23-python-mathematics-reference)
-24. [Practice Exercises](#24-practice-exercises)
-25. [Answer Key](#25-answer-key)
-26. [Glossary](#26-glossary)
+24. [Glossary](#26-glossary)
 27. [References](#27-references)
 
 ---
@@ -1300,109 +1298,7 @@ script distributed with RSA Breaker.
 
 ---
 
-## 24. Practice Exercises
-
-### Exercise 1: Prime Factorization
-
-Factorize:
-
-    n = 143
-
-Identify p and q.
-
-### Exercise 2: Euler's Totient
-
-Using the factors from Exercise 1, calculate φ(n).
-
-### Exercise 3: Carmichael's Function
-
-Using the same factors, calculate λ(n).
-
-### Exercise 4: Greatest Common Divisor
-
-Determine whether 7 and 120 are coprime.
-
-### Exercise 5: Modular Arithmetic
-
-Calculate:
-
-    47 mod 6
-
-### Exercise 6: Modular Inverse
-
-Find the multiplicative inverse of 7 modulo 120.
-
-### Exercise 7: RSA Key Generation
-
-Given:
-
-    p = 53
-    q = 61
-    e = 17
-
-Calculate:
-
-- n
-- Euler's totient
-- Carmichael's function
-- d using Euler's totient
-
-### Exercise 8: RSA Encryption
-
-Using the public key from Exercise 7, encrypt:
-
-    m = 65
-
-### Exercise 9: RSA Decryption
-
-Decrypt the ciphertext from Exercise 8.
-
-### Exercise 10: Practical Investigation
-
-Run RSA Breaker using:
-
-    n = 1000036000099
-
-Record:
-
-- Decimal digits
-- Bit length
-- Prime factors
-- Euler's totient
-- Carmichael's function
-- Factorization time
-
-Explain why successfully factorizing this modulus
-does not imply that RSA-2048 can be compromised.
-
----
-
-## 25. Answer Key
-
-<details>
-<summary>Click to reveal answers</summary>
-
-1. p = 11, q = 13
-2. φ(n) = 120
-3. λ(n) = 60
-4. Yes. gcd(7, 120) = 1
-5. 5
-6. 103
-7. n = 3233; φ(n) = 3120; λ(n) = 780; d = 2753
-8. c = 2790
-9. m = 65
-10. p = 1000003; q = 1000033.
-    The modulus contains 13 decimal digits and 40 bits.
-    φ(n) = 1000034000064; λ(n) = 166672333344.
-    Calculate the totient and Carmichael values using
-    the formulas in this guide and compare them with
-    the program's output. Execution time varies.
-
-</details>
-
----
-
-## 26. Glossary
+## 24. Glossary
 
 | Term | Definition |
 |---|---|
@@ -1427,7 +1323,7 @@ does not imply that RSA-2048 can be compromised.
 
 ---
 
-## 27. References
+## 25. References
 
 ### Foundational Research
 
