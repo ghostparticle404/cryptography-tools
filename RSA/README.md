@@ -1,4 +1,3 @@
-
 # RSA Cryptography
 
 **Author:** GhostParticle404  
@@ -17,7 +16,12 @@ cybersecurity education, and CTF challenges.
 
 [Explore RSA Breaker](./rsa-breaker/README.md)
 
-Analyze an RSA modulus using integer factorization.
+Analyze an RSA modulus or two known prime factors using RSA Breaker v1.1.
+
+| Mode | Input | Output |
+|---|---|---|
+| 1 | n | p, q, totient, Carmichael value |
+| 2 | p and q | n, totient, Carmichael value |
 
 - Recover prime factors p and q.
 - Calculate Euler's totient.
@@ -37,9 +41,20 @@ Perform fundamental RSA cryptographic operations.
 | [RSA Encryption](./rsa-operations/rsa_encrypt.py) | Encrypt plaintext integers using textbook RSA. |
 | [RSA Decryption](./rsa-operations/rsa_decrypt.py) | Recover plaintext integers using textbook RSA. |
 
+### RSA Factorization
+
+[Explore RSA Factorization](./factorization/README.md)
+
+| Tool | Study guide | Purpose |
+|---|---|---|
+| [Fermat Factorization](./factorization/fermat_factorization.py) | [Study guide](./factorization/study-guides/fermat_factorization_study_guide.md) | Close factors |
+| [Pollard's Rho](./factorization/pollard_rho.py) | [Study guide](./factorization/study-guides/pollard_rho_study_guide.md) | Relatively small factors |
+| [Pollard's p − 1](./factorization/pollard_p_minus_1.py) | [Study guide](./factorization/study-guides/pollard_p_minus_1_study_guide.md) | Smooth p − 1 |
+| [Shared Prime Detector](./factorization/shared_prime_detector.py) | [Study guide](./factorization/study-guides/shared_prime_detector_study_guide.md) | Common divisor of two moduli |
+
 ## Learn the Mathematics
 
-[The Mathematics Behind RSA](./rsa-breaker/RSA_Mathematics.md)
+[The Mathematics Behind RSA](./rsa-breaker/rsa_breaker_study_guide.md)
 
 A comprehensive beginner-friendly guide covering:
 
@@ -55,6 +70,14 @@ A comprehensive beginner-friendly guide covering:
 - Factorization algorithms.
 - Modern RSA security.
 - Quantum computing.
+
+### Companion study guides for RSA operations
+
+| Tool | Study guide | Purpose |
+|---|---|---|
+| [RSA Key Generator](./rsa-operations/rsa_key_generator.py) | [Study guide](./rsa-operations/study-guides/rsa_key_generator_study_guide.md) | Construct parameters from supplied primes |
+| [RSA Encryption](./rsa-operations/rsa_encrypt.py) | [Study guide](./rsa-operations/study-guides/rsa_encrypt_study_guide.md) | Encrypt a plaintext integer |
+| [RSA Decryption](./rsa-operations/rsa_decrypt.py) | [Study guide](./rsa-operations/study-guides/rsa_decrypt_study_guide.md) | Decrypt a ciphertext integer |
 
 ## Supporting Tools
 
@@ -79,6 +102,17 @@ Learn to:
 - Interpret mathematical results.
 - Combine multiple tools to solve complex challenges.
 - Recognize the limitations of each approach.
+
+## Getting Started
+
+From the repository root, activate your virtual environment and run:
+
+```bash
+python -m pip install -r requirements.txt
+python RSA/rsa-breaker/rsa_breaker.py
+```
+
+See the category READMEs for individual commands and examples.
 
 ## Troubleshooting
 
@@ -106,3 +140,4 @@ authorized security research, and CTF challenges.
 [Return to Cryptography Tools](../README.md)
 
 © 2026 GhostParticle404
+
