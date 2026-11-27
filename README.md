@@ -28,6 +28,22 @@ guide to the underlying mathematical concepts.
 - [The Mathematics Behind RSA](./rsa-breaker/RSA_Mathematics.md)
 - [Python Source Code](./rsa-breaker/rsa_breaker.py)
 
+
+## Troubleshooting and Technical Guides
+
+These guides provide beginner-friendly explanations
+of common technical challenges encountered when
+installing, configuring, and running Python-based
+cryptography tools.
+
+| Guide | Description |
+|---|---|
+| [Python Virtual Environments](./troubleshooting/Python_Virtual_Environments.md) | Learn how to create, activate, manage, and troubleshoot isolated Python environments, including resolving externally managed environment errors. |
+
+These resources are designed to support all tools
+in this repository and can also be applied to
+other Python projects.
+
 ## Learning Objectives
 
 - Understand the mathematical foundations of cryptography.
