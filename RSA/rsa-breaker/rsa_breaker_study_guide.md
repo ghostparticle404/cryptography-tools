@@ -1,4 +1,4 @@
-# The Mathematics Behind RSA
+# RSA Study Guide: The Mathematics Behind RSA
 
 **Author:** GhostParticle404  
 **Series:** Cryptography Tools  
