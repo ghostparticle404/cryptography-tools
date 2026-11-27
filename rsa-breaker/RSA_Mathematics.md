@@ -32,8 +32,8 @@
 21. [Modern RSA Security](#21-modern-rsa-security)
 22. [Quantum Computing](#22-quantum-computing)
 23. [Python Mathematics Reference](#23-python-mathematics-reference)
-24. [Glossary](#26-glossary)
-27. [References](#27-references)
+24. [Glossary](#24-glossary)
+27. [References](#25-references)
 
 ---
 
