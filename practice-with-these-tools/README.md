@@ -1,4 +1,6 @@
-# Practice Labs
+# Practice with These Tools
+
+From mathematical foundations to practical CTF challenges.
 
 Author: GhostParticle404
 
