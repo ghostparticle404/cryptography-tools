@@ -1,420 +1,429 @@
 # RSA Breaker
 
 **Author:** GhostParticle404  
-**Version:** 1.0  
+**Version:** 1.1  
 **Language:** Python 3  
-**Category:** Cryptography / Number Theory  
+**Level:** Beginner to Intermediate  
+**Category:** RSA Cryptography and Number Theory
 
 ## Table of Contents
 
 1. [Overview](#1-overview)
 2. [Features](#2-features)
-3. [Understanding RSA](#3-understanding-rsa)
+3. [Mathematical Foundations](#3-mathematical-foundations)
 4. [Requirements](#4-requirements)
 5. [Installation](#5-installation)
 6. [Running the Tool](#6-running-the-tool)
-7. [Worked Example](#7-worked-example)
-8. [Understanding the Results](#8-understanding-the-results)
-9. [How the Script Works](#9-how-the-script-works)
-10. [Practice Examples](#10-practice-examples)
-11. [Limitations](#11-limitations)
-12. [Troubleshooting](#12-troubleshooting)
-13. [Running the Tool Again](#13-running-the-tool-again)
-14. [Mathematical Documentation](#14-mathematical-documentation)
-15. [References](#15-references)
-16. [Ethical Use](#16-ethical-use)
+7. [Mode 1: Known Modulus](#7-mode-1-known-modulus)
+8. [Mode 2: Known Prime Factors](#8-mode-2-known-prime-factors)
+9. [Understanding the Results](#9-understanding-the-results)
+10. [How the Program Works](#10-how-the-program-works)
+11. [Choosing the Correct Mode](#11-choosing-the-correct-mode)
+12. [Limitations](#12-limitations)
+13. [Troubleshooting](#13-troubleshooting)
+14. [Practice with This Tool](#14-practice-with-this-tool)
+15. [Related Tools](#15-related-tools)
+16. [Version History](#16-version-history)
+17. [References](#17-references)
+18. [Ethical Use](#18-ethical-use)
 
 ---
 
 ## 1. Overview
 
 RSA Breaker is an educational Python command-line tool
-that attempts to recover the prime factors of an RSA
-public modulus.
+for RSA modulus factorization and mathematical analysis.
 
-The program requires only one input: **The RSA modulus (n).**
+The program supports two input modes:
 
-If factorization succeeds, the program recovers the two
-prime factors and calculates mathematical values relevant
-to RSA cryptography.
+- Analyze a known RSA modulus (n).
+- Analyze two known prime factors (p and q).
 
-The program does not require a public exponent, private
-exponent, ciphertext, or internet connection during
-execution.
+Depending on the available information, the program
+either attempts integer factorization or calculates
+the modulus directly from the supplied prime factors.
 
-Despite its name, RSA Breaker is a modulus factorization
-and analysis tool, not a universal RSA cracking utility.
+Both modes calculate Euler's totient function and
+Carmichael's function.
+
+Despite its name, RSA Breaker is not a universal
+RSA cracking utility.
 
 ## 2. Features
 
-- Single numerical input.
+- Interactive menu with two analysis modes.
+- RSA modulus factorization.
+- Analysis of known prime factors.
 - Arbitrary-precision integer arithmetic.
 - Decimal digit count.
 - Binary bit-length calculation.
-- Integer factorization using SymPy.
 - Prime-factor validation.
+- Distinct-prime verification.
 - Modulus verification.
 - Euler's totient calculation.
 - Carmichael's function calculation.
 - Factorization performance measurement.
 - Invalid input handling.
 - Manual cancellation using Ctrl+C.
-- Offline operation after installation.
+- Repeated calculations without restarting the program.
+- Offline operation after dependency installation.
 
-## 3. Understanding RSA
+## 3. Mathematical Foundations
 
-RSA stands for Rivest-Shamir-Adleman.
+RSA uses two distinct prime numbers, p and q.
 
-It is an asymmetric cryptographic algorithm based on
-mathematically related public and private keys.
+The public modulus is calculated as:
 
-In conventional two-prime RSA, two large distinct prime
-numbers are selected:
+$$n=p \times q$$
 
-    p = first prime
-    q = second prime
+Euler's totient is calculated as:
 
-Their product becomes the public modulus:
+$$\varphi(n)=(p-1)(q-1)$$
 
-    n = p × q
+Carmichael's function is calculated as:
 
-Multiplying two large prime numbers is computationally
-efficient.
+$$\lambda(n)=\mathrm{lcm}(p-1,q-1)$$
 
-Recovering those original prime numbers from their
-product can be extremely difficult.
+Multiplying two large primes is computationally
+efficient. Recovering those primes from their product
+can be extremely difficult.
 
-RSA Breaker investigates this mathematical problem.
+This difference is central to RSA security.
+
+For a comprehensive explanation of the mathematics,
+including notation, pronunciation, worked examples,
+and Python implementations, see:
+
+**[RSA Study Guide: The Mathematics Behind RSA](./rsa_breaker_study_guide.md)**
 
 ## 4. Requirements
 
-- Python 3.9 or later, compatible with the installed SymPy version.
+- Python 3.9 or later, compatible with the installed dependencies.
 - pip.
 - SymPy.
 - A terminal or command prompt.
-- Git, if cloning the repository.
 
-The tool is designed to work on macOS, Linux, and Windows.
-
-The initial implementation was tested on macOS.
+The original implementation was developed and tested
+on macOS.
 
 ## 5. Installation
 
-### Step 1: Check Python
-
-Open a terminal and run:
-
-```bash
-python3 --version
-```
-
-Windows users may need to use:
-
-```powershell
-python --version
-```
-
-If Python is not installed, visit:
-
-https://www.python.org/downloads/
-
-### Step 2: Download the repository
-
-Clone the repository:
+### Download the Repository
 
 ```bash
 git clone https://github.com/ghostparticle404/cryptography-tools.git
 cd cryptography-tools
 ```
 
-Alternatively, use the Download ZIP option on GitHub
-and extract the downloaded archive.
+Alternatively, download the repository as a ZIP file
+from GitHub and extract it.
 
-### Step 3: Create a virtual environment
+### Create a Virtual Environment
 
-A virtual environment isolates the project's Python
-dependencies from the operating system's Python installation.
-
-This is particularly important on systems where Python
-is managed by a package manager such as Homebrew.
-
-#### macOS and Linux
+On macOS and Linux:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-#### Windows PowerShell
+On Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-An activated environment will normally display: (.venv) at the beginning of the terminal prompt.
+For detailed instructions, see:
 
-### Step 4: Install dependencies
+[Python Virtual Environments](../../troubleshooting/Python_Virtual_Environments.md)
 
-```bash
-python -m pip install -r rsa-breaker/requirements.txt
-```
+### Install Dependencies
 
-Alternatively:
+To install the dependencies for the complete toolkit:
 
 ```bash
-python -m pip install sympy
+python -m pip install -r requirements.txt
 ```
 
-SymPy is an open-source Python library for symbolic
-mathematics and number theory.
+To install only the dependencies for RSA Breaker:
 
-https://www.sympy.org/
+```bash
+python -m pip install -r RSA/rsa-breaker/requirements.txt
+```
 
-### Step 5: Verify installation
+### Verify Installation
 
 ```bash
 python -c "import sympy; print(sympy.__version__)"
 ```
 
-A version number confirms that SymPy can be imported.
-
 ## 6. Running the Tool
 
-From the main cryptography-tools directory:
+From the main cryptography-tools directory, run:
 
 ```bash
-python rsa-breaker/rsa_breaker.py
+python RSA/rsa-breaker/rsa_breaker.py
 ```
 
-The program will ask:
-
-    Enter RSA modulus (n):
-
-Enter a positive decimal integer and press Enter.
-
-No other input is required.
-
-## 7. Worked Example
-
-The following test was successfully performed on
-November 27, 2026, using the RSA example from
-TryHackMe's Public Key Cryptography Basics room.
-
-Input: n = 31243
-
-Actual terminal output:
+The program displays the following menu:
 
 ```text
 ============================================================
 RSA BREAKER | GhostParticle404
+Version 1.1
 ============================================================
 
-Enter RSA modulus (n): 31243
-[+] Decimal digits: 5
-[+] Bit length: 15
+What information do you have?
 
-[*] Attempting factorization...
+[1] RSA modulus (n)
+[2] Prime factors (p and q)
+[0] Exit
 
-[+] Factors: {157: 1, 199: 1}
-[+] Elapsed time: 0.000039 seconds
-
-============================================================
-RESULTS
-============================================================
-[+] n = 31243
-[+] p = 157
-[+] q = 199
-[+] p * q == n: True
-[+] Euler's totient: 30888
-[+] Carmichael's function: 5148
-
-[+] Factorization complete.
+Select an option:
 ```
 
-Execution time varies depending on the computer,
-input, and installed software.
+Select the option corresponding to the information
+available in your mathematical problem or CTF challenge.
 
-## 8. Understanding the Results
+## 7. Mode 1: Known Modulus
+
+Use this mode when you know n but do not know p and q.
+
+### Example Input
+
+```text
+Select an option: 1
+
+Enter RSA modulus (n): 31243
+```
+
+The program attempts to factorize the modulus.
+
+Expected mathematical results:
+
+```text
+n = 31243
+p = 157
+q = 199
+
+Decimal digits: 5
+Bit length: 15 bits
+
+p is prime: True
+q is prime: True
+Distinct primes: True
+p * q == n: True
+
+Euler's totient: 30888
+Carmichael's function: 5148
+```
+
+The program also reports the factorization time.
+
+Execution time varies according to the modulus,
+factor structure, and available computing resources.
+
+## 8. Mode 2: Known Prime Factors
+
+Use this mode when both prime factors are available.
+
+### Example Input
+
+```text
+Select an option: 2
+
+Enter first prime (p): 157
+Enter second prime (q): 199
+```
+
+The program validates both prime factors and
+calculates the modulus.
+
+Expected mathematical results:
+
+```text
+n = 31243
+p = 157
+q = 199
+
+Decimal digits: 5
+Bit length: 15 bits
+
+p is prime: True
+q is prime: True
+Distinct primes: True
+p * q == n: True
+
+Euler's totient: 30888
+Carmichael's function: 5148
+```
+
+Unlike Mode 1, Mode 2 does not require integer
+factorization.
+
+This makes it possible to analyze very large known
+prime factors without attempting to factorize their
+product.
+
+## 9. Understanding the Results
 
 | Output | Meaning |
 |---|---|
-| n | Original public modulus |
-| p | First recovered prime factor |
-| q | Second recovered prime factor |
+| n | RSA public modulus |
+| p | Smaller prime factor |
+| q | Larger prime factor |
 | Decimal digits | Number of decimal digits in n |
 | Bit length | Number of binary digits required to represent n |
-| Factors | Factors returned by SymPy |
-| Verification | Confirms that p multiplied by q equals n |
+| Prime verification | Result of SymPy's primality checks |
+| Distinct primes | Confirms that p and q are different |
+| Modulus verification | Confirms that p multiplied by q equals n |
 | Euler's totient | Number of positive integers up to n that are coprime to n |
 | Carmichael's function | Smallest universal positive exponent for integers coprime to n |
-| Elapsed time | Time spent attempting factorization |
+| Elapsed time | Time spent attempting factorization in Mode 1 |
 
-## 9. How the Script Works
+## 10. How the Program Works
 
-The program performs the following operations:
+```mermaid
+flowchart TD
+    A["What information is available?"] --> B["Known modulus n"]
+    A --> C["Known primes p and q"]
+    B --> D["Attempt integer factorization"]
+    D --> E{"Two distinct primes recovered?"}
+    E -->|No| F["Report unsuccessful analysis"]
+    E -->|Yes| G["Verify factors"]
+    C --> H{"Both distinct primes?"}
+    H -->|No| I["Reject invalid input"]
+    H -->|Yes| J["Calculate modulus"]
+    J --> G
+    G --> K["Calculate Euler's totient"]
+    K --> L["Calculate Carmichael's function"]
+    L --> M["Display results"]
+```
 
-1. Requests the modulus from the user.
-2. Converts the input into a Python integer.
-3. Rejects integers smaller than 2.
-4. Calculates the decimal length.
-5. Calculates the binary bit length.
-6. Attempts integer factorization.
-7. Measures elapsed factorization time.
-8. Checks that two distinct prime factors were recovered.
-9. Assigns the recovered factors to p and q.
-10. Verifies that their product equals n.
-11. Calculates Euler's totient.
-12. Calculates Carmichael's function.
-13. Displays the results.
+The primary computational challenge in Mode 1
+is integer factorization.
 
-The primary computational challenge is step 6.
+Mode 2 avoids this operation because the prime
+factors are already available.
 
-The remaining calculations are relatively inexpensive
-once the prime factors are known.
+## 11. Choosing the Correct Mode
 
-## 10. Practice Examples
-
-The following small moduli can be used for experimentation.
-
-| Modulus | Expected p | Expected q |
-|---:|---:|---:|
-| 143 | 11 | 13 |
-| 221 | 13 | 17 |
-| 3233 | 53 | 61 |
-| 10403 | 101 | 103 |
-| 31243 | 157 | 199 |
-| 1022117 | 1009 | 1013 |
-| 1000036000099 | 1000003 | 1000033 |
-
-### Input Validation Exercises
-
-Try the following inputs:
-
-| Input | Purpose |
+| Available Information | Recommended Action |
 |---|---|
-| 17 | Prime number |
-| 49 | Repeated prime factor |
-| 60 | More than two prime factors |
-| 1 | Invalid modulus |
-| -5 | Negative integer |
-| hello | Non-numerical input |
+| Only n | Select Mode 1 |
+| Both p and q | Select Mode 2 |
+| n, e, and ciphertext | Start with Mode 1, then use Modular Inverse and RSA Decryption if factorization succeeds |
+| p, q, and e | Use Mode 2 or the RSA Key Generator |
+| Two RSA moduli | Consider Shared Prime Detector |
+| An RSA modulus with unusually close factors | Consider Fermat Factorization |
+| A difficult composite modulus | Investigate other factorization methods |
 
-These are suggested test cases. They are not all
-documented as completed tests in the initial release.
+Selecting the appropriate mathematical approach
+is an important cryptographic problem-solving skill.
 
-## 11. Limitations
+## 12. Limitations
 
 ### Modern RSA
 
-This program cannot practically factorize properly
-generated modern RSA-2048, RSA-3072, or RSA-4096 moduli
-using ordinary computing resources.
+Mode 1 cannot practically factorize properly generated
+modern RSA-2048, RSA-3072, or RSA-4096 moduli using
+ordinary computing resources.
 
-Python's ability to represent enormous integers does
-not mean that those integers can be efficiently factorized.
+Mode 2 may analyze large known prime factors because
+it does not need to recover them through factorization.
 
 ### Factorization Search Limit
 
-The script uses:
+The program uses:
 
 ```python
 factorint(n, limit=1000000)
 ```
 
-This limits aspects of SymPy's factorization search.
+This limits aspects of the factorization search.
 
-It is not a guaranteed execution-time limit.
+It does not establish a guaranteed execution-time limit.
 
-The program may take considerable time or return
-incomplete factorization results.
+Incomplete factorization results are possible.
 
 ### Supported Modulus Structure
 
 The program expects two distinct prime factors.
 
-It does not perform complete RSA analysis for repeated
-prime factors or multi-prime RSA moduli.
+Repeated primes and multi-prime RSA moduli are not
+supported by this implementation.
 
-### Private Key Recovery
-
-The modulus alone does not uniquely identify the
-public exponent or the corresponding private exponent.
-
-The program does not recover a complete private key.
-
-### Ciphertext Decryption
-
-The program does not accept or decrypt ciphertext.
-
-Its purpose is mathematical analysis of the modulus.
-
-### External Library Dependency
-
-Integer factorization is performed by SymPy.
-
-This program does not introduce a new factorization
-algorithm or independently implement SymPy's algorithms.
+The tool is an educational mathematical analyzer,
+not a production RSA key validator.
 
 ### Primality Testing
 
-The program uses SymPy's isprime function.
+SymPy's isprime function uses probable-prime testing
+for sufficiently large integers rather than producing
+a formal primality proof.
 
-For sufficiently large integers, SymPy uses probable-prime
-testing rather than producing a formal primality proof.
+### Private Key Recovery
 
-### Python Integer Conversion
+The program does not calculate the private exponent.
 
-Python supports arbitrary-precision integer arithmetic.
+A public exponent is also required to calculate a
+corresponding private exponent.
 
-However, recent Python versions impose a configurable
-limit on decimal integer string conversions.
+### Ciphertext Decryption
 
-Extremely long numerical inputs may therefore require
-additional configuration.
+RSA Breaker does not decrypt ciphertext.
+
+Use the dedicated RSA Decryption tool for educational
+textbook RSA decryption.
 
 ### Performance
 
-Factorization difficulty depends on:
+Factorization difficulty depends on the size and
+mathematical properties of the factors.
 
-- Modulus size.
-- Prime-factor size.
-- Mathematical structure of the factors.
-- Factorization algorithms.
-- Available computing resources.
+An unsuccessful factorization attempt does not
+prove that a modulus is secure.
 
-A large integer with a small prime factor may be easier
-to factorize than a smaller integer containing two
-similarly sized prime factors.
+### Python Integer Limits
 
-An unsuccessful factorization attempt does not prove
-that a modulus is cryptographically secure.
+Python supports arbitrary-precision integers, but
+recent versions impose configurable limits on decimal
+integer string conversions.
 
-## 12. Troubleshooting
+Extremely long inputs may require additional
+configuration.
+
+## 13. Troubleshooting
 
 ### Externally Managed Environment
 
 Some Python installations prevent global package
-installation and display: error: externally-managed-environment
+installation and display:
 
-Create and activate a [Python virtual environment](../troubleshooting/Python_Virtual_Environments.md) before installing SymPy.
+```text
+error: externally-managed-environment
+```
+
+Create and activate a
+[Python virtual environment](../../troubleshooting/Python_Virtual_Environments.md)
+before installing SymPy.
 
 Do not disable system protections merely to install
-this project's dependency.
+this project's dependencies.
 
 ### ModuleNotFoundError
 
-If Python cannot find SymPy:
+If SymPy cannot be imported, activate the virtual
+environment and run:
 
 ```bash
 python -m pip install sympy
 ```
 
-Confirm that the virtual environment is active.
-
 ### Program Appears Frozen
 
-Factorization may be computationally expensive.
+Integer factorization may be computationally expensive.
 
 Press Ctrl+C to cancel the operation.
 
@@ -425,79 +434,99 @@ Possible explanations include:
 - The modulus is prime.
 - The modulus contains repeated prime factors.
 - The modulus contains more than two prime factors.
-- The factorization search was unsuccessful.
-- The returned factorization is incomplete.
+- Factorization was unsuccessful or incomplete.
+
+### Invalid Prime Input
+
+Mode 2 rejects composite numbers, repeated primes,
+and integers smaller than 2.
+
+Verify the supplied factors before continuing.
+
+### Invalid Numerical Input
+
+Enter decimal integers without commas, spaces
+between digits, or mathematical expressions.
+
+If invalid numerical input ends the session,
+restart the program.
 
 ### Python File Not Found
 
-Confirm that you are in the cryptography-tools directory.
+Confirm that you are in the main repository directory.
 
 On macOS or Linux:
 
 ```bash
 pwd
-ls rsa-breaker
+ls RSA/rsa-breaker
 ```
 
-## 13. Running the Tool Again
+## 14. Practice with This Tool
 
-SymPy does not need to be reinstalled every time.
+Apply the concepts from this tool through guided
+mathematical exercises and CTF-style challenges.
 
-Navigate to your local repository directory.
+[Practice with These Tools](../../practice-with-these-tools/README.md)
 
-On macOS or Linux:
+Practice selecting the correct input mode, verifying
+prime factors, calculating mathematical parameters,
+and combining RSA Breaker with other tools.
 
-```bash
-source .venv/bin/activate
-python rsa-breaker/rsa_breaker.py
-```
+## 15. Related Tools
 
-On Windows PowerShell:
+| Tool | Purpose |
+|---|---|
+| [Prime Checker](../../number-theory/prime_checker.py) | Validate prime numbers |
+| [Prime Factorization](../../number-theory/prime_factorization.py) | General integer factorization |
+| [Modular Inverse](../../number-theory/modular_inverse.py) | Calculate modular inverses |
+| [RSA Key Generator](../rsa-operations/rsa_key_generator.py) | Calculate educational RSA key parameters |
+| [RSA Encryption](../rsa-operations/rsa_encrypt.py) | Perform textbook RSA encryption |
+| [RSA Decryption](../rsa-operations/rsa_decrypt.py) | Perform textbook RSA decryption |
+| [Fermat Factorization](../factorization/fermat_factorization.py) | Investigate unusually close factors |
+| [Pollard's Rho](../factorization/pollard_rho.py) | Search for nontrivial factors |
+| [Pollard's p - 1](../factorization/pollard_p_minus_1.py) | Investigate suitable factor structures |
+| [Shared Prime Detector](../factorization/shared_prime_detector.py) | Detect shared factors |
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-python rsa-breaker/rsa_breaker.py
-```
+## 16. Version History
 
-When finished:
+### Version 1.1
 
-```bash
-deactivate
-```
+- Added an interactive menu.
+- Added known-prime analysis.
+- Added direct modulus calculation.
+- Added explicit primality and distinct-prime checks.
+- Improved mathematical output.
+- Added repeated analysis within one session.
 
-## 14. Mathematical Documentation
+### Version 1.0
 
-For a detailed explanation of the mathematical
-principles behind this program, see:
+- Initial modulus factorization implementation.
+- Euler's totient calculation.
+- Carmichael's function calculation.
+- Factorization timing.
+- Basic input validation.
 
-[The Mathematics Behind RSA](./RSA_Mathematics.md)
+## 17. References
 
-Topics include prime numbers, integer factorization,
-modular arithmetic, Euler's totient, Carmichael's
-function, modular inverses, RSA key generation,
-encryption, and decryption.
-
-## 15. References
-
+- [SymPy Number Theory](https://docs.sympy.org/latest/modules/ntheory.html)
+- [Python Mathematical Functions](https://docs.python.org/3/library/math.html)
+- [Python Virtual Environments](https://docs.python.org/3/library/venv.html)
+- [RFC 8017: RSA Cryptography Specifications](https://www.rfc-editor.org/rfc/rfc8017)
 - TryHackMe — Public Key Cryptography Basics
-- SymPy Number Theory Documentation:
-  https://docs.sympy.org/latest/modules/ntheory.html
-- Python Virtual Environments:
-  https://docs.python.org/3/library/venv.html
-- Python Integer Types:
-  https://docs.python.org/3/library/stdtypes.html
-- RFC 8017 — PKCS #1:
-  https://www.rfc-editor.org/rfc/rfc8017
 
-## 16. Ethical Use
+## 18. Ethical Use
 
 This program is intended for educational purposes,
-authorized security research, and CTF challenges.
+authorized security research, mathematical experimentation,
+and CTF challenges.
 
 It is not production-grade cryptographic software.
 
 ---
 
-**Author:** GhostParticle404
+[Return to RSA Cryptography](../README.md)
+
+[Return to Cryptography Tools](../../README.md)
 
 © 2026 GhostParticle404
