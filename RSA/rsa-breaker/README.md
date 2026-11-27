@@ -94,7 +94,7 @@ For a comprehensive explanation of the mathematics,
 including notation, pronunciation, worked examples,
 and Python implementations, see:
 
-**[RSA Study Guide: The Mathematics Behind RSA](./rsa_breaker_study_guide.md)**
+**[The Mathematics Behind RSA](./rsa-breaker/rsa_breaker_study_guide.md)**
 
 ## 4. Requirements
 
@@ -490,14 +490,34 @@ and combining RSA Breaker with other tools.
 
 ## 16. Version History
 
-### Version 1.1
 
-- Added an interactive menu.
-- Added known-prime analysis.
-- Added direct modulus calculation.
-- Added explicit primality and distinct-prime checks.
-- Improved mathematical output.
-- Added repeated analysis within one session.
+### RSA Breaker — Version 1.1
+
+[Explore RSA Breaker](./rsa-breaker/README.md)
+
+An educational RSA modulus factorization and mathematical
+analysis tool supporting two input modes.
+
+| Mode | Input | Results |
+|---|---|---|
+| Factorization | n | p, q, Euler's totient, Carmichael's function |
+| Known Prime Analysis | p and q | n, Euler's totient, Carmichael's function |
+
+Additional features include:
+
+- Prime-factor validation.
+- Modulus verification.
+- Decimal digit count.
+- Binary bit-length calculation.
+- Factorization performance measurement.
+- Interactive analysis menu.
+
+#### Resources
+
+- [Python Tool](./rsa-breaker/rsa_breaker.py)
+- [Installation and User Guide](./rsa-breaker/README.md)
+- [RSA Study Guide](./rsa-breaker/rsa_breaker_study_guide.md)
+
 
 ### Version 1.0
 
