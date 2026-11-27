@@ -70,7 +70,7 @@ RSA cracking utility.
 
 ## 3. Mathematical Foundations
 
-RSA uses two distinct prime numbers, p and q.
+Conventional two-prime RSA uses two distinct prime numbers, p and q.
 
 The public modulus is calculated as:
 
@@ -94,7 +94,7 @@ For a comprehensive explanation of the mathematics,
 including notation, pronunciation, worked examples,
 and Python implementations, see:
 
-**[The Mathematics Behind RSA](./rsa-breaker/rsa_breaker_study_guide.md)**
+**[The Mathematics Behind RSA](./rsa_breaker_study_guide.md)**
 
 ## 4. Requirements
 
@@ -469,6 +469,9 @@ mathematical exercises and CTF-style challenges.
 
 [Practice with These Tools](../../practice-with-these-tools/README.md)
 
+- [RSA Modulus Analysis](../../practice-with-these-tools/13_RSA_Modulus_Analysis.md)
+- [RSA Breaking](../../practice-with-these-tools/10_RSA_Breaking.md)
+
 Practice selecting the correct input mode, verifying
 prime factors, calculating mathematical parameters,
 and combining RSA Breaker with other tools.
@@ -491,33 +494,11 @@ and combining RSA Breaker with other tools.
 ## 16. Version History
 
 
-### RSA Breaker — Version 1.1
+### Version 1.1
 
-[Explore RSA Breaker](./rsa-breaker/README.md)
-
-An educational RSA modulus factorization and mathematical
-analysis tool supporting two input modes.
-
-| Mode | Input | Results |
-|---|---|---|
-| Factorization | n | p, q, Euler's totient, Carmichael's function |
-| Known Prime Analysis | p and q | n, Euler's totient, Carmichael's function |
-
-Additional features include:
-
-- Prime-factor validation.
-- Modulus verification.
-- Decimal digit count.
-- Binary bit-length calculation.
-- Factorization performance measurement.
-- Interactive analysis menu.
-
-#### Resources
-
-- [Python Tool](./rsa-breaker/rsa_breaker.py)
-- [Installation and User Guide](./rsa-breaker/README.md)
-- [RSA Study Guide](./rsa-breaker/rsa_breaker_study_guide.md)
-
+- Added known-modulus and known-prime input modes.
+- Added direct modulus calculation and explicit prime validation.
+- Added a repeating interactive menu and improved output.
 
 ### Version 1.0
 
