@@ -4,7 +4,6 @@
 **Version:** 1.0  
 **Language:** Python 3  
 **Category:** Cryptography / Number Theory  
-**Initial test date:** November 27, 2026
 
 ## Table of Contents
 
