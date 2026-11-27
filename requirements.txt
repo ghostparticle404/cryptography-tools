@@ -1,0 +1,5 @@
+# Mathematical and number theory operations
+sympy
+
+# Cryptographic operations, including AES-GCM
+cryptography
