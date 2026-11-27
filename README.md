@@ -357,14 +357,27 @@ For detailed instructions, see:
 
 ### Step 3: Install Dependencies
 
-With the virtual environment activated:
+With the virtual environment activated, run the following
+command from the main cryptography-tools directory:
 
 ```bash
-python -m pip install sympy
+python -m pip install -r requirements.txt
 ```
 
-Individual tool categories also include their
-own dependency files where applicable.
+This installs the external Python libraries required
+by the cryptography toolkit.
+
+| Dependency | Purpose |
+|---|---|
+| SymPy | Number theory and mathematical operations |
+| cryptography | Symmetric encryption and cryptographic operations |
+
+Python standard library modules do not require
+separate installation.
+
+Individual tool categories may also include their own
+requirements.txt files for users who only wish to
+install dependencies for a specific collection of tools.
 
 ### Step 4: Run a Tool
 
