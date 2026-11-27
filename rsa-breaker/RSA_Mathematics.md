@@ -10,31 +10,32 @@
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
-2. [Prime Numbers](#2-prime-numbers)
-3. [Composite Numbers](#3-composite-numbers)
-4. [Integer Factorization](#4-integer-factorization)
-5. [Greatest Common Divisor](#5-greatest-common-divisor)
-6. [Coprime Numbers](#6-coprime-numbers)
-7. [Modular Arithmetic](#7-modular-arithmetic)
-8. [Euler's Totient Function](#8-eulers-totient-function)
-9. [Least Common Multiple](#9-least-common-multiple)
-10. [Carmichael's Function](#10-carmichaels-function)
-11. [Modular Multiplicative Inverse](#11-modular-multiplicative-inverse)
-12. [RSA Key Generation](#12-rsa-key-generation)
-13. [RSA Encryption](#13-rsa-encryption)
-14. [RSA Decryption](#14-rsa-decryption)
-15. [Why RSA Works](#15-why-rsa-works)
-16. [Breaking Weak RSA](#16-breaking-weak-rsa)
-17. [What Can We Recover from n Alone?](#17-what-can-we-recover-from-n-alone)
-18. [Computational Complexity](#18-computational-complexity)
-19. [Factorization Algorithms](#19-factorization-algorithms)
-20. [Modern RSA Security](#20-modern-rsa-security)
-21. [Quantum Computing](#21-quantum-computing)
-22. [Python Mathematics Reference](#22-python-mathematics-reference)
-23. [Practice Exercises](#23-practice-exercises)
-24. [Answer Key](#24-answer-key)
-25. [Glossary](#25-glossary)
-26. [References](#26-references)
+2. [Mathematical Symbols, Notation, and Pronunciation](#2-mathematical-symbols-notation-and-pronunciation)
+3. [Prime Numbers](#3-prime-numbers)
+4. [Composite Numbers](#4-composite-numbers)
+5. [Integer Factorization](#5-integer-factorization)
+6. [Greatest Common Divisor](#6-greatest-common-divisor)
+7. [Coprime Numbers](#7-coprime-numbers)
+8. [Modular Arithmetic](#8-modular-arithmetic)
+9. [Euler's Totient Function](#9-eulers-totient-function)
+10. [Least Common Multiple](#10-least-common-multiple)
+11. [Carmichael's Function](#11-carmichaels-function)
+12. [Modular Multiplicative Inverse](#12-modular-multiplicative-inverse)
+13. [RSA Key Generation](#13-rsa-key-generation)
+14. [RSA Encryption](#14-rsa-encryption)
+15. [RSA Decryption](#15-rsa-decryption)
+16. [Why RSA Works](#16-why-rsa-works)
+17. [Breaking Weak RSA](#17-breaking-weak-rsa)
+18. [What Can We Recover from n Alone?](#18-what-can-we-recover-from-n-alone)
+19. [Computational Complexity](#19-computational-complexity)
+20. [Factorization Algorithms](#20-factorization-algorithms)
+21. [Modern RSA Security](#21-modern-rsa-security)
+22. [Quantum Computing](#22-quantum-computing)
+23. [Python Mathematics Reference](#23-python-mathematics-reference)
+24. [Practice Exercises](#24-practice-exercises)
+25. [Answer Key](#25-answer-key)
+26. [Glossary](#26-glossary)
+27. [References](#27-references)
 
 ---
 
@@ -69,7 +70,242 @@ exposes important mathematical information.
 
 ---
 
-## 2. Prime Numbers
+## 2. Mathematical Symbols, Notation, and Pronunciation
+
+Mathematical notation is a language. Knowing how to read an equation aloud helps you understand it, discuss it with others, and explain your reasoning. The following reference introduces the notation used throughout this guide.
+
+### Greek Letters
+
+| Symbol | Name | Pronunciation | Meaning in RSA |
+|---|---|---|---|
+| φ, ϕ | Phi | FYE (rhymes with eye), also FEE | Euler's totient function |
+| λ | Lambda | LAM-duh | Carmichael's function |
+
+The symbols φ and ϕ are different written forms of the same Greek letter.
+
+### RSA Variables
+
+| Symbol | Read aloud | Meaning in this guide |
+|---|---|---|
+| p | Pee | First prime factor |
+| q | Cue | Second prime factor |
+| n | En | Public modulus |
+| e | Ee | Public exponent |
+| d | Dee | Private exponent |
+| m | Em | Message or plaintext integer |
+| c | See | Ciphertext integer |
+| k | Kay | Integer multiplier or exponent, depending on context |
+| a | Ay | An arbitrary integer |
+| b | Bee | An arbitrary integer |
+| x | Ex | Function argument or variable |
+| y | Why | Variable |
+
+Variables do not have universal meanings; their definitions depend on context.
+
+### Mathematical Operators and Symbols
+
+| Symbol | Name | Read aloud |
+|---|---|---|
+| + | Addition | Plus |
+| − | Subtraction | Minus |
+| × | Multiplication | Times or multiplied by |
+| ÷ | Division | Divided by |
+| = | Equality | Equals |
+| ≠ | Inequality | Does not equal |
+| ≡ | Congruence | Is congruent to |
+| ≈ | Approximate equality | Approximately equals |
+| &lt; | Less than | Is less than |
+| &gt; | Greater than | Is greater than |
+| ≤ | Less than or equal to | Is less than or equal to |
+| ≥ | Greater than or equal to | Is greater than or equal to |
+| ± | Plus-minus | Plus or minus |
+| √ | Square root | The square root of |
+| &#124;a&#124; | Absolute value | The absolute value of a |
+| ∈ | Set membership | Is an element of |
+| ∀ | Universal quantifier | For all |
+| ∃ | Existential quantifier | There exists |
+| ∴ | Therefore | Therefore |
+| mod | Modulo | Mod or modulo |
+| gcd | Greatest common divisor | G-C-D |
+| lcm | Least common multiple | L-C-M |
+
+### Exponents and Powers
+
+| Expression | Read aloud |
+|---|---|
+| a² | A squared |
+| a³ | A cubed |
+| a⁴ | A to the fourth power |
+| aⁿ | A to the power of n |
+| a⁻¹ | A to the power of negative one |
+| 2¹⁰ | Two to the tenth power |
+| mᵉ | M to the power of e |
+| cᵈ | C to the power of d |
+
+In modular arithmetic, inverse notation can represent a modular multiplicative inverse rather than an ordinary reciprocal.
+
+### Function Notation
+
+| Expression | Read aloud | Meaning |
+|---|---|---|
+| f(x) | F of x | Function f evaluated at x |
+| φ(n) | Phi of n | Euler's totient of n |
+| λ(n) | Lambda of n | Carmichael's function of n |
+| gcd(a,b) | G-C-D of a and b | Greatest common divisor |
+| lcm(a,b) | L-C-M of a and b | Least common multiple |
+| (p − 1) | P minus one | One less than p |
+| (p − 1)(q − 1) | The product of p minus one and q minus one | Multiply the two grouped expressions |
+
+### Reading RSA Equations Aloud
+
+#### Example 1: Public Modulus
+
+$$n=p\times q$$
+
+**Read aloud:** “N equals p multiplied by q.”
+
+**Meaning:** The public modulus is the product of the two prime factors.
+
+#### Example 2: Euler's Totient
+
+$$\varphi(n)=(p-1)(q-1)$$
+
+**Read aloud:** “Phi of n equals the product of p minus one and q minus one.”
+
+**Meaning:** Subtract one from each prime factor and multiply the results.
+
+#### Example 3: Carmichael's Function
+
+$$\lambda(n)=\mathrm{lcm}(p-1,q-1)$$
+
+**Read aloud:** “Lambda of n equals the least common multiple of p minus one and q minus one.”
+
+**Meaning:** Find the smallest positive integer divisible by both quantities.
+
+#### Example 4: Greatest Common Divisor
+
+$$\gcd(e,\varphi(n))=1$$
+
+**Read aloud:** “The greatest common divisor of e and phi of n equals one.”
+
+**Meaning:** The public exponent and Euler's totient must be coprime.
+
+#### Example 5: Modular Arithmetic
+
+$$17\bmod5=2$$
+
+**Read aloud:** “Seventeen modulo five equals two.”
+
+**Meaning:** Dividing seventeen by five leaves a remainder of two.
+
+#### Example 6: Modular Congruence
+
+$$ed\equiv1\pmod{\varphi(n)}$$
+
+**Read aloud:** “E times d is congruent to one modulo phi of n.”
+
+**Meaning:** The product of e and d leaves a remainder of one when divided by Euler's totient.
+
+#### Example 7: Modular Multiplicative Inverse
+
+$$d=e^{-1}\bmod\varphi(n)$$
+
+**Read aloud:** “D equals the modular multiplicative inverse of e modulo phi of n.”
+
+**Meaning:** Find d satisfying the congruence in Example 6.
+
+#### Example 8: RSA Encryption
+
+$$c=m^e\bmod n$$
+
+**Read aloud:** “C equals m raised to the power of e, modulo n.”
+
+**Meaning:** Raise the message to the public exponent and calculate the remainder modulo n.
+
+#### Example 9: RSA Decryption
+
+$$m=c^d\bmod n$$
+
+**Read aloud:** “M equals c raised to the power of d, modulo n.”
+
+**Meaning:** Raise the ciphertext to the private exponent and calculate the remainder modulo n.
+
+#### Example 10: Euler's Theorem
+
+$$a^{\varphi(n)}\equiv1\pmod n$$
+
+**Read aloud:** “A raised to the power of phi of n is congruent to one modulo n.”
+
+**Meaning:** If a and n are coprime and n is greater than one, raising a to the power of Euler's totient leaves a remainder of one modulo n.
+
+### Equality Versus Congruence
+
+$$17=17$$
+
+Both sides represent exactly the same value.
+
+$$17\equiv2\pmod5$$
+
+Seventeen and two are not equal, but they have the same remainder when divided by five.
+
+### Mathematical Notation Versus Python Syntax
+
+| Operation | Mathematical notation | Python syntax |
+|---|---|---|
+| Addition | a + b | `a + b` |
+| Subtraction | a − b | `a - b` |
+| Multiplication | a × b | `a * b` |
+| Division | a ÷ b | `a / b` |
+| Floor division | Floor of a ÷ b | `a // b` |
+| Exponentiation | a² | `a ** 2` |
+| Modulo | a mod n | `a % n` |
+| Equality comparison | a = b | `a == b` |
+| Inequality | a ≠ b | `a != b` |
+| Modular congruence | a ≡ b (mod n) | `a % n == b % n` |
+| Greatest common divisor | gcd(a,b) | `gcd(a, b)` |
+| Least common multiple | lcm(a,b) | `lcm(a, b)` |
+| Modular inverse | e⁻¹ mod n | `pow(e, -1, n)` |
+| Modular exponentiation | aᵇ mod n | `pow(a, b, n)` |
+
+### Common Beginner Mistakes
+
+- Confusing equality with congruence.
+- Confusing phi with lambda.
+- Assuming coprime numbers must themselves be prime.
+- Interpreting modulo as ordinary division.
+- Using `^` for exponentiation in Python: it actually performs bitwise XOR. Use `**` instead.
+- Confusing assignment (`=`) with equality comparison (`==`) in Python.
+- Interpreting a modular inverse as ordinary division.
+
+### Pronunciation Reference
+
+| Mathematical term | Approximate English pronunciation |
+|---|---|
+| Phi | FYE or FEE |
+| Lambda | LAM-duh |
+| Euler | OY-ler |
+| Carmichael | kar-MY-kuhl |
+| Totient | TOH-shee-unt |
+| Modulo | MOD-yuh-loh |
+| Modulus | MOD-yuh-lus |
+| Congruence | KON-groo-uhns |
+| Congruent | KON-groo-uhnt |
+| Coprime | KOH-prime |
+| Semiprime | SEM-ee-prime |
+| Exponent | ik-SPOH-nunt |
+| Exponentiation | ek-spoh-nen-shee-AY-shun |
+| Factorization | fak-ter-ih-ZAY-shun |
+| Multiplicative | mul-TIP-li-kuh-tiv |
+| Inverse | IN-vurs |
+| Algorithm | AL-guh-rith-um |
+| Integer | IN-tuh-jer |
+| Asymmetric | ay-sih-MET-rik |
+
+Pronunciations are approximate English guides; regional variations occur.
+
+---
+
+## 3. Prime Numbers
 
 A prime number is an integer greater than 1 with exactly
 two positive divisors: 1 and itself.
@@ -105,7 +341,7 @@ They are represented by p and q.
 
 ---
 
-## 3. Composite Numbers
+## 4. Composite Numbers
 
 A composite number is a positive integer greater than
 1 that has more than two positive divisors.
@@ -129,7 +365,7 @@ The numbers 0 and 1 are neither prime nor composite.
 
 ---
 
-## 4. Integer Factorization
+## 5. Integer Factorization
 
 Integer factorization is the process of decomposing
 an integer into its factors.
@@ -195,7 +431,7 @@ RSA relies on this difference in computational difficulty.
 
 ---
 
-## 5. Greatest Common Divisor
+## 6. Greatest Common Divisor
 
 The greatest common divisor, abbreviated GCD, is the
 largest positive integer that divides two integers
@@ -232,7 +468,7 @@ exists and whether an RSA public exponent is valid.
 
 ---
 
-## 6. Coprime Numbers
+## 7. Coprime Numbers
 
 Two integers are coprime, or relatively prime, when
 their greatest common divisor is 1.
@@ -253,7 +489,7 @@ multiplicative inverse.
 
 ---
 
-## 7. Modular Arithmetic
+## 8. Modular Arithmetic
 
 Modular arithmetic is arithmetic based on remainders.
 
@@ -299,7 +535,7 @@ encryption, decryption, and key generation.
 
 ---
 
-## 8. Euler's Totient Function
+## 9. Euler's Totient Function
 
 Euler's totient function is represented by:
 
@@ -382,7 +618,7 @@ Output:
 
 ---
 
-## 9. Least Common Multiple
+## 10. Least Common Multiple
 
 The least common multiple, abbreviated LCM, is the
 smallest positive integer divisible by two integers.
@@ -427,7 +663,7 @@ Output:
 
 ---
 
-## 10. Carmichael's Function
+## 11. Carmichael's Function
 
 Carmichael's function is represented by:
 
@@ -469,7 +705,7 @@ when the necessary mathematical conditions are satisfied.
 
 ---
 
-## 11. Modular Multiplicative Inverse
+## 12. Modular Multiplicative Inverse
 
 A modular multiplicative inverse is a number that
 produces a remainder of 1 when multiplied by another
@@ -532,7 +768,7 @@ It does not calculate an ordinary negative power.
 
 ---
 
-## 12. RSA Key Generation
+## 13. RSA Key Generation
 
 This section uses a simplified educational example
 from TryHackMe's Public Key Cryptography Basics room.
@@ -603,7 +839,7 @@ additional parameters used to improve efficiency.
 
 ---
 
-## 13. RSA Encryption
+## 14. RSA Encryption
 
 Suppose Alice wants to send Bob the integer:
 
@@ -651,7 +887,7 @@ the entire intermediate power.
 
 ---
 
-## 14. RSA Decryption
+## 15. RSA Decryption
 
 Bob receives:
 
@@ -695,7 +931,7 @@ Textbook RSA must not be used to protect real data.
 
 ---
 
-## 15. Why RSA Works
+## 16. Why RSA Works
 
 The relationship between the public and private
 exponents is central to RSA.
@@ -743,7 +979,7 @@ p and q and the Chinese Remainder Theorem.
 
 ---
 
-## 16. Breaking Weak RSA
+## 17. Breaking Weak RSA
 
 The RSA modulus n is publicly available.
 
@@ -782,7 +1018,7 @@ ciphertext.
 
 ---
 
-## 17. What Can We Recover from n Alone?
+## 18. What Can We Recover from n Alone?
 
 RSA Breaker requires only one input.
 
@@ -809,7 +1045,7 @@ The program deliberately does not assume an exponent.
 
 ---
 
-## 18. Computational Complexity
+## 19. Computational Complexity
 
 Computational complexity concerns the resources
 required to solve a computational problem.
@@ -863,7 +1099,7 @@ classical factorization algorithm cannot exist.
 
 ---
 
-## 19. Factorization Algorithms
+## 20. Factorization Algorithms
 
 ### Trial Division
 
@@ -939,7 +1175,7 @@ limit and does not guarantee complete factorization.
 
 ---
 
-## 20. Modern RSA Security
+## 21. Modern RSA Security
 
 RSA security depends on more than key length.
 
@@ -973,7 +1209,7 @@ does not prove that a modulus is secure.
 
 ---
 
-## 21. Quantum Computing
+## 22. Quantum Computing
 
 Shor's algorithm demonstrates that a sufficiently
 capable fault-tolerant quantum computer could
@@ -990,7 +1226,7 @@ against both classical and quantum attacks.
 
 ---
 
-## 22. Python Mathematics Reference
+## 23. Python Mathematics Reference
 
 The following operations are useful when studying
 RSA and number theory.
@@ -1026,7 +1262,7 @@ n = 31243
 
 factors = factorint(n)
 
-p, q = sorted(factors)
+p, q = sorted(int(factor) for factor in factors)
 
 phi = (p - 1) * (q - 1)
 lam = lcm(p - 1, q - 1)
@@ -1064,7 +1300,7 @@ script distributed with RSA Breaker.
 
 ---
 
-## 23. Practice Exercises
+## 24. Practice Exercises
 
 ### Exercise 1: Prime Factorization
 
@@ -1141,7 +1377,7 @@ does not imply that RSA-2048 can be compromised.
 
 ---
 
-## 24. Answer Key
+## 25. Answer Key
 
 <details>
 <summary>Click to reveal answers</summary>
@@ -1157,6 +1393,7 @@ does not imply that RSA-2048 can be compromised.
 9. m = 65
 10. p = 1000003; q = 1000033.
     The modulus contains 13 decimal digits and 40 bits.
+    φ(n) = 1000034000064; λ(n) = 166672333344.
     Calculate the totient and Carmichael values using
     the formulas in this guide and compare them with
     the program's output. Execution time varies.
@@ -1165,7 +1402,7 @@ does not imply that RSA-2048 can be compromised.
 
 ---
 
-## 25. Glossary
+## 26. Glossary
 
 | Term | Definition |
 |---|---|
@@ -1190,7 +1427,7 @@ does not imply that RSA-2048 can be compromised.
 
 ---
 
-## 26. References
+## 27. References
 
 ### Foundational Research
 
