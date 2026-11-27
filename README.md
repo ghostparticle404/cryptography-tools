@@ -1,4 +1,3 @@
-
 # Cryptography Tools
 
 **Author:** GhostParticle404  
@@ -52,6 +51,14 @@ operations.
 |---|---|
 | [RSA Cryptography](./RSA/README.md) | RSA modulus factorization, key generation, encryption, and decryption. |
 | [Number Theory](./number-theory/README.md) | Mathematical operations that form the foundations of cryptography. |
+| [Diffie–Hellman](./Diffie-Hellman/README.md) | Educational key exchange. |
+| [XOR](./XOR/README.md) | Bytewise XOR and single-byte candidate analysis. |
+| [Classical Ciphers](./classical-ciphers/README.md) | Caesar, ROT13, Atbash and Vigenère. |
+| [Symmetric Cryptography](./symmetric-cryptography/README.md) | Authenticated AES-GCM demonstration. |
+| [Hashing](./hashing/README.md) | Text and file digest generation and comparison. |
+| [Encoding](./encoding/README.md) | Text, hexadecimal, Base64, binary and integer conversion. |
+| [Benchmarks](./benchmarks/README.md) | Compare bounded factorization algorithms. |
+| [Automated Tests](./tests/README.md) | Selected mathematical correctness tests. |
 | [Practice with These Tools](./practice-with-these-tools/README.md) | Guided exercises and CTF-style challenges. |
 | [Troubleshooting](./troubleshooting/) | Beginner-friendly technical setup and troubleshooting guides. |
 
@@ -59,7 +66,7 @@ operations.
 
 ## 2. Complete Tool Index
 
-The repository currently contains 13 Python tools.
+The repository contains 27 Python tools, plus a factorization benchmark and an automated test suite.
 
 ### RSA Cryptography
 
@@ -71,11 +78,16 @@ The repository currently contains 13 Python tools.
 | [RSA Key Generator](./RSA/rsa-operations/rsa_key_generator.py) | Calculate educational RSA key parameters. | p, q, e |
 | [RSA Encryption](./RSA/rsa-operations/rsa_encrypt.py) | Encrypt an integer using textbook RSA. | m, e, n |
 | [RSA Decryption](./RSA/rsa-operations/rsa_decrypt.py) | Recover a plaintext integer using textbook RSA. | c, d, n |
+| [Fermat Factorization](./RSA/factorization/fermat_factorization.py) | Search for close factors. | n |
+| [Pollard’s Rho](./RSA/factorization/pollard_rho.py) | Bounded search for a nontrivial factor. | n |
+| [Pollard’s p − 1](./RSA/factorization/pollard_p_minus_1.py) | Search for factors with suitable p − 1 structure. | n |
+| [Shared-Prime Detector](./RSA/factorization/shared_prime_detector.py) | Find a common divisor of two moduli. | n1, n2 |
 
 #### Installation and User Guides
 
 - [RSA Breaker](./RSA/rsa-breaker/README.md)
 - [RSA Operations](./RSA/rsa-operations/README.md)
+- [Factorization Algorithms](./RSA/factorization/README.md)
 
 ### Number Theory
 
@@ -92,6 +104,23 @@ The repository currently contains 13 Python tools.
 | [Carmichael Calculator](./number-theory/carmichael_calculator.py) | Calculate Carmichael's function. | n |
 | [Modular Inverse](./number-theory/modular_inverse.py) | Calculate a modular multiplicative inverse. | a, n |
 | [Modular Exponentiation](./number-theory/modular_exponentiation.py) | Calculate powers under a specified modulus. | base, exponent, modulus |
+| [Extended Euclidean Algorithm](./number-theory/extended_euclidean.py) | Find GCD and Bézout coefficients. | a, b |
+| [Chinese Remainder Theorem](./number-theory/chinese_remainder.py) | Solve congruences with pairwise coprime moduli. | remainders, moduli |
+| [Integer Root](./number-theory/integer_root.py) | Find a floor integer root and test exactness. | n, degree |
+
+[Advanced Number Theory Guide](./number-theory/Advanced_Tools.md)
+
+### Additional Cryptographic Tools
+
+| Tool | Purpose | Required Inputs |
+|---|---|---|
+| [Diffie–Hellman Exchange](./Diffie-Hellman/dh_exchange.py) | Demonstrate a shared secret. | p, g, private exponents |
+| [Repeating-Key XOR](./XOR/xor_bytes.py) | Apply XOR to bytes. | hex data, hex key |
+| [Single-Byte XOR](./XOR/single_byte_xor.py) | Rank candidate plaintexts. | hex ciphertext |
+| [Classical Cipher](./classical-ciphers/classical_cipher.py) | Transform ASCII letters. | cipher, text, key/shift as applicable |
+| [AES-GCM](./symmetric-cryptography/aes_gcm.py) | Authenticated encryption and decryption demo. | mode, key and message or ciphertext parameters |
+| [Hash Calculator](./hashing/hash_calculator.py) | Generate or compare digests. | algorithm, text or file, optional digest |
+| [Encoding Converter](./encoding/converter.py) | Convert between representations. | input format, value |
 
 ### Which Tool Should I Use?
 
@@ -114,6 +143,20 @@ cryptographic problem-solving.
 | Construct educational RSA key parameters | RSA Key Generator |
 | Encrypt a plaintext integer | RSA Encryption |
 | Decrypt an RSA ciphertext integer | RSA Decryption |
+| Find factors that are unusually close | Fermat Factorization |
+| Search for a small nontrivial factor | Pollard’s Rho |
+| Investigate a factor with smooth p − 1 | Pollard’s p − 1 |
+| Compare two moduli for a common divisor | Shared-Prime Detector |
+| Solve simultaneous congruences | Chinese Remainder Theorem |
+| Find Bézout coefficients | Extended Euclidean Algorithm |
+| Test whether a number is an exact power | Integer Root |
+| Demonstrate a shared secret | Diffie–Hellman Exchange |
+| Reverse known-key XOR | Repeating-Key XOR |
+| Investigate unknown single-byte XOR | Single-Byte XOR |
+| Decode a classical cipher | Classical Cipher |
+| Demonstrate authenticated encryption | AES-GCM |
+| Compare a file or text digest | Hash Calculator |
+| Convert encoded data | Encoding Converter |
 
 Some cryptography challenges require several tools
 rather than a single calculation.
@@ -185,6 +228,7 @@ different mathematical techniques.
 | 09 | RSA Encryption and Decryption |
 | 10 | RSA Breaking |
 | 11 | Mixed CTF Challenges |
+| 12 | [Advanced CTF Challenges](./practice-with-these-tools/12_Advanced_CTF_Challenges.md) |
 
 ### Problem-Solving Approach
 
@@ -281,7 +325,11 @@ Recommended resource:
 
 [RSA Cryptography](./RSA/README.md)
 
-### Stage 4: Practical Application
+### Stage 4: Broader Cryptography
+
+Explore [Diffie–Hellman](./Diffie-Hellman/README.md), [XOR](./XOR/README.md), [classical ciphers](./classical-ciphers/README.md), [AES-GCM](./symmetric-cryptography/README.md), [hashing](./hashing/README.md), and [encoding](./encoding/README.md). Distinguish encryption, hashing, encoding, and key exchange before combining tools.
+
+### Stage 5: Practical Application
 
 Apply mathematical knowledge to practical
 cryptographic problems.
@@ -306,8 +354,9 @@ flowchart TD
     C --> D["RSA Mathematics"]
     D --> E["RSA Operations"]
     D --> F["RSA Breaker"]
-    E --> G["Guided Practice"]
-    F --> G
+    E --> K["Broader Cryptography"]
+    F --> K
+    K --> G["Guided Practice"]
     G --> H["Mixed CTF Challenges"]
 ```
 
@@ -319,7 +368,7 @@ flowchart TD
 
 - Python 3.9 or later, compatible with the required packages
 - pip
-- SymPy for tools that require it
+- SymPy and cryptography (installed using requirements.txt)
 - A terminal or command prompt
 - Git, if cloning the repository
 
@@ -426,6 +475,21 @@ an interactive terminal interface.
 Consult the corresponding user guide for
 detailed examples and limitations.
 
+#### Additional examples
+
+```bash
+python number-theory/chinese_remainder.py
+python RSA/factorization/fermat_factorization.py
+python Diffie-Hellman/dh_exchange.py
+python XOR/xor_bytes.py
+python classical-ciphers/classical_cipher.py
+python symmetric-cryptography/aes_gcm.py
+python hashing/hash_calculator.py
+python encoding/converter.py
+```
+
+Run one command at a time and follow the prompts. Use only sample data and test keys.
+
 ### Step 5: Start Practicing
 
 [Explore the Practice Labs](./practice-with-these-tools/README.md)
@@ -453,45 +517,25 @@ other Python projects.
 
 ```text
 cryptography-tools/
-│
 ├── README.md
 ├── .gitignore
-│
+├── requirements.txt
 ├── RSA/
 │   ├── README.md
-│   │
 │   ├── rsa-breaker/
-│   │   ├── README.md
-│   │   ├── RSA_Mathematics.md
-│   │   ├── requirements.txt
-│   │   └── rsa_breaker.py
-│   │
-│   └── rsa-operations/
-│       ├── README.md
-│       ├── requirements.txt
-│       ├── rsa_key_generator.py
-│       ├── rsa_encrypt.py
-│       └── rsa_decrypt.py
-│
+│   ├── rsa-operations/
+│   └── factorization/
 ├── number-theory/
-│   ├── README.md
-│   ├── requirements.txt
-│   ├── prime_checker.py
-│   ├── prime_factorization.py
-│   ├── gcd_calculator.py
-│   ├── lcm_calculator.py
-│   ├── modulo_calculator.py
-│   ├── totient_calculator.py
-│   ├── carmichael_calculator.py
-│   ├── modular_inverse.py
-│   └── modular_exponentiation.py
-│
+├── Diffie-Hellman/
+├── XOR/
+├── classical-ciphers/
+├── symmetric-cryptography/
+├── hashing/
+├── encoding/
 ├── practice-with-these-tools/
-│   ├── README.md
-│   └── Practice modules
-│
-└── troubleshooting/
-    └── Python_Virtual_Environments.md
+├── troubleshooting/
+├── benchmarks/
+└── tests/
 ```
 
 Each cryptographic category contains its own
@@ -572,6 +616,28 @@ software requirements.
 Cross-platform compatibility has not been
 exhaustively tested.
 
+### Performance Benchmarking
+
+[Benchmark documentation](./benchmarks/README.md)
+
+From the repository root:
+
+```bash
+python benchmarks/factorization_benchmark.py
+```
+
+Compare bounded Fermat, Pollard rho and Pollard p − 1 searches on sample integers. Results vary with input structure and hardware. These are not modern RSA key-breaking benchmarks.
+
+### Automated Testing
+
+[Test documentation](./tests/README.md)
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The suite checks selected mathematical functions and cipher round trips. Passing tests do not establish complete correctness or cryptographic security.
+
 ---
 
 ## 13. Educational Context
@@ -614,24 +680,32 @@ concepts and practical challenges are explored.
 - [x] Practice challenges
 - [x] Python environment troubleshooting
 
-### Planned Areas
+### Additional Implemented Areas
 
-- [ ] Extended Euclidean algorithm
-- [ ] Chinese Remainder Theorem
-- [ ] Integer root calculations
-- [ ] Fermat factorization
-- [ ] Pollard's rho factorization
-- [ ] Pollard's p - 1 factorization
-- [ ] Shared-prime detection
-- [ ] Diffie-Hellman key exchange
-- [ ] XOR operations
-- [ ] Classical ciphers
-- [ ] Symmetric cryptography
-- [ ] Hash functions
-- [ ] Cryptographic encoding and conversion
-- [ ] Advanced CTF challenges
-- [ ] Performance benchmarking
-- [ ] Automated testing
+- [x] Extended Euclidean algorithm
+- [x] Chinese Remainder Theorem
+- [x] Integer root calculations
+- [x] Fermat factorization
+- [x] Pollard's rho factorization
+- [x] Pollard's p - 1 factorization
+- [x] Shared-prime detection
+- [x] Diffie-Hellman key exchange
+- [x] XOR operations
+- [x] Classical ciphers
+- [x] Symmetric cryptography
+- [x] Hash functions
+- [x] Cryptographic encoding and conversion
+- [x] Advanced CTF challenges
+- [x] Performance benchmarking
+- [x] Automated testing
+
+### Next Steps
+
+- [ ] Expand automated test coverage and edge-case validation.
+- [ ] Audit documentation links and command paths after repository reorganization.
+- [ ] Test installation on additional operating systems.
+- [ ] Expand CTF practice and benchmark datasets.
+- [ ] Record tested dependency versions.
 
 The roadmap may evolve as the project develops.
 
@@ -672,6 +746,16 @@ They must not be used to protect real-world sensitive data.
 
 An unsuccessful attempt to factorize a modulus does
 not prove that the modulus is cryptographically secure.
+
+Additional limitations:
+
+- Factorization searches are bounded and may return composite factors or no result.
+- Toy Diffie–Hellman does not authenticate peers or validate subgroup order.
+- Classical ciphers and repeating-key XOR are not secure modern encryption.
+- Single-byte XOR ranking is heuristic, not proof of the correct plaintext.
+- AES-GCM requires secret keys and unique nonces per key; the demonstration prints keys and is not a key-management system.
+- MD5 and SHA-1 are legacy algorithms; ordinary fast hashes are not suitable for password storage.
+- Encoding is not encryption; integer conversion can lose leading zero bytes.
 
 The tools are provided without guarantees of
 correctness, performance, or suitability for
