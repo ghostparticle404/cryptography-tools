@@ -1,137 +1,96 @@
-# Study Guide: Diffie–Hellman Key Exchange
+# Diffie–Hellman Key Exchange — Study Guide
 
-**Author:** GhostParticle404  
-**Level:** Beginner to Intermediate  
-**Companion tool:** [dh_exchange.py](dh_exchange.py)
-
-## Table of Contents
-
-1. [Learning objectives](#1-learning-objectives)
-2. [Core concept](#2-core-concept)
-3. [Notation and pronunciation](#3-notation-and-pronunciation)
-4. [Mathematical reasoning](#4-mathematical-reasoning)
-5. [Recognizing the problem](#5-recognizing-the-problem)
-6. [Setup and execution](#6-setup-and-execution)
-7. [Worked example](#7-worked-example)
-8. [Inside the Python implementation](#8-inside-the-python-implementation)
-9. [Verification and common mistakes](#9-verification-and-common-mistakes)
-10. [Limitations](#10-limitations)
-11. [Continue learning](#11-continue-learning)
+**Author:** GhostParticle404 | **Tool version:** 1.1
 
 ## 1. Learning objectives
 
-By the end, you should be able to explain diffie–hellman key exchange, read the notation, predict the result of the worked example, and decide when to use the tool.
+Distinguish public parameters, private exponents, public keys and shared secrets; calculate each independently; verify a complete exchange; recognize the limitations of toy parameters.
 
----
+## 2. Mathematical notation
 
-## 2. Core concept
+| Symbol | Meaning | Pronunciation |
+|---|---|---|
+| p | Public prime modulus | pee |
+| g | Public base | gee |
+| a, b | Alice and Bob's private exponents | lowercase a, b |
+| A, B | Alice and Bob's public values | capital A, B |
+| K | Shared secret | kay |
+| mod | Modular remainder | modulo |
 
-Two parties can compute the same modular power using their own secret and the other party's public value.
+Alice and Bob are conventional fictional participants. Lowercase and uppercase letters have distinct meanings in this notation.
 
----
+## 3. Public keys
 
-## 3. Notation and pronunciation
+Alice calculates $A=g^a\bmod p$; Bob calculates $B=g^b\bmod p$. Each needs only the public parameters and their own exponent. The other person's private exponent is not required.
 
-`A=g^a mod p; B=g^b mod p; S=g^(ab) mod p`
+For p = 29, g = 5, a = 12, b = 17:
 
-Read the expression from left to right; a superscript indicates a power, and “mod” means modulo. Symbols are local to the problem.
+- Alice: $5^{12}\bmod 29=7$.
+- Bob: $5^{17}\bmod 29=9$.
 
----
+## 4. Shared secret
 
-## 4. Mathematical reasoning
+Alice uses Bob's public value: $K=B^a\bmod p=9^{12}\bmod29=24$.
 
-For p=23,g=5,a=6,b=15, public values are 8 and 19. Raising 19 to 6 or 8 to 15 modulo 23 gives 2 because exponent multiplication commutes.
+Bob uses Alice's public value: $K=A^b\bmod p=7^{17}\bmod29=24$.
 
----
+Both obtain the same result because exponentiation gives $g^{ab}\bmod p$ in either order. Neither needs the other's private exponent.
 
-## 5. Recognizing the problem
+## 5. Complete exchange
 
-Use to understand a key exchange when both toy secret exponents are provided.
-
-Before running the tool, identify the supplied values, the unknown quantity and the relationship connecting them.
-
----
-
-## 6. Setup and execution
-
-From the repository root, activate your virtual environment and install the shared dependencies with `python -m pip install -r requirements.txt`. See the [environment guide](../troubleshooting/Python_Virtual_Environments.md).
-
-```bash
-python Diffie-Hellman/dh_exchange.py
+```mermaid
+flowchart TD
+    P[Public p and g] --> A[Alice computes A using a]
+    P --> B[Bob computes B using b]
+    A --> KB[Bob computes K using A and b]
+    B --> KA[Alice computes K using B and a]
+    KA --> K[Matching shared secret]
+    KB --> K
 ```
 
----
+## 6. Python implementation
 
-## 7. Worked example
-
-Enter the following values in prompt order (a blank line means press Enter):
-
-```text
-23
-5
-6
-15
-```
-
-Expected interpretation: Public values: 8 19; Shared values: 2 2
-
-Observed output from the packaged script:
-
-```text
-Prime p: Base g: Alice secret: Bob secret: Public values: 8 19
-Shared values: 2 2
-```
-
----
-
-## 8. Inside the Python implementation
-
-The [source code](dh_exchange.py) uses these imports:
+Python's three-argument `pow` computes modular powers exactly without first constructing the entire power. For example:
 
 ```python
-from sympy import isprime
+A = pow(5, 12, 29)
+B = pow(5, 17, 29)
+assert pow(B, 12, 29) == pow(A, 17, 29) == 24
 ```
 
-Read the implementation below alongside the mathematical reasoning. Input is collected in the terminal; the computation and printed result are visible in the code.
+The source separates `public_key`, `shared_key`, and `exchange` from the terminal interface so the operations can be reused independently.
 
-```python
-"""Toy Diffie-Hellman exchange with supplied private exponents | GhostParticle404. Educational use."""
-from sympy import isprime
+## 7. Selecting the right mode
 
-def main():
-    p,g,a,b=[int(input(s+': ')) for s in ('Prime p','Base g','Alice secret','Bob secret')]
-    if not isprime(p) or not 1<g<p or min(a,b)<1: raise ValueError('Invalid toy parameters')
-    A,B=pow(g,a,p),pow(g,b,p)
-    print('Public values:',A,B)
-    print('Shared values:',pow(B,a,p),pow(A,b,p))
+Use modes 1 or 2 for a public key, modes 3 or 4 for a shared key, and mode 5 only when all four initial parameters are known. See the [README](README.md) for setup and input order.
 
-if __name__ == "__main__":
-    try:
-        main()
-    except (ValueError, ArithmeticError, KeyboardInterrupt, EOFError) as exc:
-        print("Stopped:", exc)
-```
+## 8. Practice
 
----
+For p = 23, g = 5, a = 6 and b = 15, calculate A using mode 1, B using mode 2, and each shared secret separately. Then verify with mode 5.
 
-## 9. Verification and common mistakes
+<details><summary>Solution</summary>
 
-Check both shared values agree.
+A = 8, B = 19, both shared secrets = 2.
 
-Do not confuse a successful computation with proof that the supplied parameters are secure. Check the output against the stated mathematical relationship.
+</details>
 
----
+## 9. Troubleshooting
 
-## 10. Limitations
+A missing SymPy module means the selected Python environment needs the dependency installed. A composite p, out-of-range base or public value, or nonpositive exponent is rejected. See [troubleshooting](../troubleshooting/README.md).
 
-Does not recover unknown secrets, authenticate peers, validate subgroup order or derive session keys.
+## 10. Security limitations
 
-Use only educational or authorized data. These scripts are not a production cryptographic system.
+Small examples are deliberately insecure. Basic validation does not prove a base is a generator or a public value belongs to a safe subgroup. Unauthenticated Diffie–Hellman is vulnerable to man-in-the-middle attacks. Real protocols authenticate peers, use vetted groups and derive keys using appropriate key derivation functions. Do not use this calculator for real secrets.
 
----
+## 11. Recap
 
-## 11. Continue learning
+Public key: own private exponent plus public base and modulus. Shared secret: peer public value plus own private exponent and modulus. A complete exchange is optional, not a prerequisite for individual calculations.
 
-[Practice with these tools](../practice-with-these-tools/README.md) · [RSA mathematical foundations](../RSA/rsa-breaker/rsa_breaker_study_guide.md) · [Study guide index](../README.md#3-mathematical-study-guides)
+## 12. References
+
+- [Python pow](https://docs.python.org/3/library/functions.html#pow)
+- [RFC 7919: Negotiated Finite Field Diffie-Hellman](https://www.rfc-editor.org/rfc/rfc7919)
+- [Modular exponentiation tool](../number-theory/modular_exponentiation.py)
+- [Repository home](../README.md)
 
 © 2026 GhostParticle404
