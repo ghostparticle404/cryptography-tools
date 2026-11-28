@@ -1,0 +1,46 @@
+test_round_trip_and_tampering (test_aes_gcm.TestAES.test_round_trip_and_tampering) ... ok
+test_classical_cipher_1 (test_classical_ciphers.TestTools.test_classical_cipher_1) ... ok
+test_classical_cipher_2 (test_classical_ciphers.TestTools.test_classical_cipher_2) ... ok
+test_classical_cipher_3 (test_classical_ciphers.TestTools.test_classical_cipher_3) ... ok
+test_classical_cipher_4 (test_classical_ciphers.TestTools.test_classical_cipher_4) ... ok
+test_classical_cipher_5 (test_classical_ciphers.TestTools.test_classical_cipher_5) ... ok
+test_dh_exchange_1 (test_diffie_hellman.TestTools.test_dh_exchange_1) ... ok
+test_converter_1 (test_encoding.TestTools.test_converter_1) ... ok
+test_converter_2 (test_encoding.TestTools.test_converter_2) ... ok
+test_converter_3 (test_encoding.TestTools.test_converter_3) ... ok
+test_converter_4 (test_encoding.TestTools.test_converter_4) ... ok
+test_converter_5 (test_encoding.TestTools.test_converter_5) ... ok
+test_cipher (test_expansion.TestTools.test_cipher) ... ok
+test_crt (test_expansion.TestTools.test_crt) ... ok
+test_crt_invalid (test_expansion.TestTools.test_crt_invalid) ... ok
+test_egcd (test_expansion.TestTools.test_egcd) ... ok
+test_factors (test_expansion.TestTools.test_factors) ... ok
+test_factor_algorithms (test_factorization.TestTools.test_factor_algorithms) ... ok
+test_shared_prime_detector_1 (test_factorization.TestTools.test_shared_prime_detector_1) ... ok
+test_hash_calculator_1 (test_hashing.TestTools.test_hash_calculator_1) ... ok
+test_hash_calculator_2 (test_hashing.TestTools.test_hash_calculator_2) ... ok
+test_carmichael_calculator_8 (test_number_theory.TestTools.test_carmichael_calculator_8) ... ok
+test_chinese_remainder_12 (test_number_theory.TestTools.test_chinese_remainder_12) ... ok
+test_extended_euclidean_11 (test_number_theory.TestTools.test_extended_euclidean_11) ... ok
+test_gcd_calculator_4 (test_number_theory.TestTools.test_gcd_calculator_4) ... ok
+test_integer_root_13 (test_number_theory.TestTools.test_integer_root_13) ... ok
+test_integer_root_14 (test_number_theory.TestTools.test_integer_root_14) ... ok
+test_lcm_calculator_5 (test_number_theory.TestTools.test_lcm_calculator_5) ... ok
+test_modular_exponentiation_10 (test_number_theory.TestTools.test_modular_exponentiation_10) ... ok
+test_modular_inverse_9 (test_number_theory.TestTools.test_modular_inverse_9) ... ok
+test_modulo_calculator_6 (test_number_theory.TestTools.test_modulo_calculator_6) ... ok
+test_prime_checker_1 (test_number_theory.TestTools.test_prime_checker_1) ... ok
+test_prime_checker_2 (test_number_theory.TestTools.test_prime_checker_2) ... ok
+test_prime_factorization_3 (test_number_theory.TestTools.test_prime_factorization_3) ... ok
+test_totient_calculator_7 (test_number_theory.TestTools.test_totient_calculator_7) ... ok
+test_rsa_decrypt_3 (test_rsa_operations.TestTools.test_rsa_decrypt_3) ... ok
+test_rsa_encrypt_2 (test_rsa_operations.TestTools.test_rsa_encrypt_2) ... ok
+test_rsa_key_generator_1 (test_rsa_operations.TestTools.test_rsa_key_generator_1) ... ok
+test_single_byte_xor_3 (test_xor.TestTools.test_single_byte_xor_3) ... ok
+test_xor_bytes_1 (test_xor.TestTools.test_xor_bytes_1) ... ok
+test_xor_bytes_2 (test_xor.TestTools.test_xor_bytes_2) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 28.232s
+
+OK
