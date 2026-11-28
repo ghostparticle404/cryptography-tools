@@ -17,6 +17,12 @@ The repository includes source code, installation instructions,
 worked examples, mathematical study guides, documented
 limitations, troubleshooting resources, and practical challenges.
 
+**Repository at a glance:** 27 cryptography tools across eight categories, 29 study guides (including benchmarking and testing), 13 practice modules, and 14 troubleshooting guides. The expanded testing suite and continuous integration workflow support ongoing quality assurance.
+
+[![Cryptography tests](https://github.com/ghostparticle404/cryptography-tools/actions/workflows/tests.yml/badge.svg)](https://github.com/ghostparticle404/cryptography-tools/actions/workflows/tests.yml)
+
+The badge reports the workflow status on GitHub; it is not a security certification.
+
 ---
 
 ## Table of Contents
@@ -60,7 +66,7 @@ operations.
 | [Benchmarks](./benchmarks/README.md) | Compare bounded factorization algorithms. |
 | [Automated Tests](./tests/README.md) | Selected mathematical correctness tests. |
 | [Practice with These Tools](./practice-with-these-tools/README.md) | Guided exercises and CTF-style challenges. |
-| [Troubleshooting](./troubleshooting/) | Beginner-friendly technical setup and troubleshooting guides. |
+| [Troubleshooting](./troubleshooting/README.md) | Beginner-friendly technical setup and troubleshooting guides. |
 
 ---
 
@@ -74,7 +80,7 @@ The repository contains 27 Python tools, plus a factorization benchmark and an a
 
 | Tool | Purpose | Required Inputs |
 |---|---|---|
-| [RSA Breaker](./RSA/rsa-breaker/rsa_breaker.py) | Recover prime factors and analyze an RSA modulus. | n |
+| [RSA Breaker](./RSA/rsa-breaker/rsa_breaker.py) | Factorize a modulus or analyze known prime factors (v1.1). | n or p and q |
 | [RSA Key Generator](./RSA/rsa-operations/rsa_key_generator.py) | Calculate educational RSA key parameters. | p, q, e |
 | [RSA Encryption](./RSA/rsa-operations/rsa_encrypt.py) | Encrypt an integer using textbook RSA. | m, e, n |
 | [RSA Decryption](./RSA/rsa-operations/rsa_decrypt.py) | Recover a plaintext integer using textbook RSA. | c, d, n |
@@ -131,7 +137,8 @@ cryptographic problem-solving.
 |---|---|
 | Determine whether a number is prime | Prime Checker |
 | Recover the factors of a composite integer | Prime Factorization |
-| Recover the two prime factors of an RSA modulus | RSA Breaker |
+| Recover the two prime factors of an RSA modulus | RSA Breaker — Mode 1 |
+| Calculate n, totient and Carmichael values from known primes | RSA Breaker — Mode 2 |
 | Determine whether two numbers are coprime | GCD Calculator |
 | Investigate whether two RSA moduli share a factor | GCD Calculator |
 | Find the smallest common multiple | LCM Calculator |
@@ -168,9 +175,62 @@ rather than a single calculation.
 Understanding the mathematics behind cryptography is
 just as important as learning to use cryptographic tools.
 
+### Complete Companion Study Guide Index
+
+Study guides are stored alongside individual tools or in the category’s `study-guides/` directory.
+
+#### RSA Cryptography
+
+| Tool | Study Guide |
+|---|---|
+| [RSA Breaker](./RSA/rsa-breaker/rsa_breaker.py) | [Study guide](./RSA/rsa-breaker/rsa_breaker_study_guide.md) |
+| [RSA Key Generator](./RSA/rsa-operations/rsa_key_generator.py) | [Study guide](./RSA/rsa-operations/study-guides/rsa_key_generator_study_guide.md) |
+| [RSA Encryption](./RSA/rsa-operations/rsa_encrypt.py) | [Study guide](./RSA/rsa-operations/study-guides/rsa_encrypt_study_guide.md) |
+| [RSA Decryption](./RSA/rsa-operations/rsa_decrypt.py) | [Study guide](./RSA/rsa-operations/study-guides/rsa_decrypt_study_guide.md) |
+| [Fermat Factorization](./RSA/factorization/fermat_factorization.py) | [Study guide](./RSA/factorization/study-guides/fermat_factorization_study_guide.md) |
+| [Pollard’s Rho](./RSA/factorization/pollard_rho.py) | [Study guide](./RSA/factorization/study-guides/pollard_rho_study_guide.md) |
+| [Pollard’s p − 1](./RSA/factorization/pollard_p_minus_1.py) | [Study guide](./RSA/factorization/study-guides/pollard_p_minus_1_study_guide.md) |
+| [Shared-Prime Detector](./RSA/factorization/shared_prime_detector.py) | [Study guide](./RSA/factorization/study-guides/shared_prime_detector_study_guide.md) |
+
+#### Number Theory
+
+| Tool | Study Guide |
+|---|---|
+| [Prime Checker](./number-theory/prime_checker.py) | [Study guide](./number-theory/study-guides/prime_checker_study_guide.md) |
+| [Prime Factorization](./number-theory/prime_factorization.py) | [Study guide](./number-theory/study-guides/prime_factorization_study_guide.md) |
+| [GCD Calculator](./number-theory/gcd_calculator.py) | [Study guide](./number-theory/study-guides/gcd_calculator_study_guide.md) |
+| [LCM Calculator](./number-theory/lcm_calculator.py) | [Study guide](./number-theory/study-guides/lcm_calculator_study_guide.md) |
+| [Modulo Calculator](./number-theory/modulo_calculator.py) | [Study guide](./number-theory/study-guides/modulo_calculator_study_guide.md) |
+| [Euler's Totient Calculator](./number-theory/totient_calculator.py) | [Study guide](./number-theory/study-guides/totient_calculator_study_guide.md) |
+| [Carmichael Calculator](./number-theory/carmichael_calculator.py) | [Study guide](./number-theory/study-guides/carmichael_calculator_study_guide.md) |
+| [Modular Inverse](./number-theory/modular_inverse.py) | [Study guide](./number-theory/study-guides/modular_inverse_study_guide.md) |
+| [Modular Exponentiation](./number-theory/modular_exponentiation.py) | [Study guide](./number-theory/study-guides/modular_exponentiation_study_guide.md) |
+| [Extended Euclidean Algorithm](./number-theory/extended_euclidean.py) | [Study guide](./number-theory/study-guides/extended_euclidean_study_guide.md) |
+| [Chinese Remainder Theorem](./number-theory/chinese_remainder.py) | [Study guide](./number-theory/study-guides/chinese_remainder_study_guide.md) |
+| [Integer Root](./number-theory/integer_root.py) | [Study guide](./number-theory/study-guides/integer_root_study_guide.md) |
+
+#### Additional Cryptographic Tools
+
+| Tool | Study Guide |
+|---|---|
+| [Diffie–Hellman Exchange](./Diffie-Hellman/dh_exchange.py) | [Study guide](./Diffie-Hellman/dh_exchange_study_guide.md) |
+| [Repeating-Key XOR](./XOR/xor_bytes.py) | [Study guide](./XOR/study-guides/xor_bytes_study_guide.md) |
+| [Single-Byte XOR](./XOR/single_byte_xor.py) | [Study guide](./XOR/study-guides/single_byte_xor_study_guide.md) |
+| [Classical Cipher](./classical-ciphers/classical_cipher.py) | [Study guide](./classical-ciphers/classical_cipher_study_guide.md) |
+| [AES-GCM](./symmetric-cryptography/aes_gcm.py) | [Study guide](./symmetric-cryptography/aes_gcm_study_guide.md) |
+| [Hash Calculator](./hashing/hash_calculator.py) | [Study guide](./hashing/hash_calculator_study_guide.md) |
+| [Encoding Converter](./encoding/converter.py) | [Study guide](./encoding/converter_study_guide.md) |
+
+### Benchmarking and Software Testing
+
+| Resource | Study Guide |
+|---|---|
+| Factorization Benchmark | [Algorithm performance and experimental methodology](./benchmarks/factorization_benchmark_study_guide.md) |
+| Automated Testing | [Software testing and quality assurance](./tests/automated_testing_study_guide.md) |
+
 ### The Mathematics Behind RSA
 
-[Read the RSA Mathematics Study Guide](./RSA/rsa-breaker/RSA_Mathematics.md)
+[Read the RSA Mathematics Study Guide](./RSA/rsa-breaker/rsa_breaker_study_guide.md)
 
 The guide introduces the mathematical foundations of RSA,
 starting with elementary number theory and progressing
@@ -209,6 +269,8 @@ Develop cryptographic problem-solving skills through
 guided exercises, mathematical investigations, and
 CTF-style challenges.
 
+The library contains 13 modules. Module 13 is recommended before Modules 08–10.
+
 The practice library is organized independently of
 the individual tools so that learners can combine
 different mathematical techniques.
@@ -217,18 +279,19 @@ different mathematical techniques.
 
 | Module | Topic |
 |---:|---|
-| 01 | Prime Numbers |
-| 02 | Prime Factorization |
-| 03 | Greatest Common Divisor and Least Common Multiple |
-| 04 | Modular Arithmetic |
-| 05 | Euler's Totient and Carmichael's Function |
-| 06 | Modular Multiplicative Inverses |
-| 07 | Modular Exponentiation |
-| 08 | RSA Key Generation |
-| 09 | RSA Encryption and Decryption |
-| 10 | RSA Breaking |
-| 11 | Mixed CTF Challenges |
+| 01 | [Prime Numbers](./practice-with-these-tools/01_Prime_Numbers.md) |
+| 02 | [Prime Factorization](./practice-with-these-tools/02_Prime_Factorization.md) |
+| 03 | [Greatest Common Divisor and Least Common Multiple](./practice-with-these-tools/03_GCD_and_LCM.md) |
+| 04 | [Modular Arithmetic](./practice-with-these-tools/04_Modular_Arithmetic.md) |
+| 05 | [Euler's Totient and Carmichael's Function](./practice-with-these-tools/05_Totient_and_Carmichael.md) |
+| 06 | [Modular Multiplicative Inverses](./practice-with-these-tools/06_Modular_Inverses.md) |
+| 07 | [Modular Exponentiation](./practice-with-these-tools/07_Modular_Exponentiation.md) |
+| 08 | [RSA Key Generation](./practice-with-these-tools/08_RSA_Key_Generation.md) |
+| 09 | [RSA Encryption and Decryption](./practice-with-these-tools/09_RSA_Encryption_and_Decryption.md) |
+| 10 | [RSA Breaking](./practice-with-these-tools/10_RSA_Breaking.md) |
+| 11 | [Mixed CTF Challenges](./practice-with-these-tools/11_Mixed_CTF_Challenges.md) |
 | 12 | [Advanced CTF Challenges](./practice-with-these-tools/12_Advanced_CTF_Challenges.md) |
+| 13 | [RSA Modulus Analysis](./practice-with-these-tools/13_RSA_Modulus_Analysis.md) |
 
 ### Problem-Solving Approach
 
@@ -308,7 +371,7 @@ public-key cryptography.
 
 Recommended resource:
 
-[The Mathematics Behind RSA](./RSA/rsa-breaker/RSA_Mathematics.md)
+[The Mathematics Behind RSA](./RSA/rsa-breaker/rsa_breaker_study_guide.md)
 
 ### Stage 3: RSA Cryptography
 
@@ -366,7 +429,7 @@ flowchart TD
 
 ### Requirements
 
-- Python 3.9 or later, compatible with the required packages
+- Python 3.11 or 3.12 recommended (the configured CI versions); other versions may work with compatible dependencies
 - pip
 - SymPy and cryptography (installed using requirements.txt)
 - A terminal or command prompt
@@ -439,6 +502,8 @@ cryptography-tools directory.
 python RSA/rsa-breaker/rsa_breaker.py
 ```
 
+Select Mode 1 if you know n, or Mode 2 if you know p and q. Both modes calculate Euler’s totient and Carmichael’s function after validating the factors.
+
 #### Prime Checker
 
 ```bash
@@ -506,6 +571,21 @@ cryptography tools.
 | Guide | Description |
 |---|---|
 | [Python Virtual Environments](./troubleshooting/Python_Virtual_Environments.md) | Learn how to create, activate, manage, and troubleshoot isolated Python environments, including resolving externally managed environment errors. |
+| [Automated Testing Troubleshooting](./troubleshooting/Automated_Testing_Troubleshooting.md) | Automated test failures and discovery. |
+| [Cross Platform Compatibility](./troubleshooting/Cross_Platform_Compatibility.md) | Operating system differences. |
+| [Cryptographic Errors and Verification](./troubleshooting/Cryptographic_Errors_and_Verification.md) | Mathematical validation and authentication failures. |
+| [Cryptographic Input Formats](./troubleshooting/Cryptographic_Input_Formats.md) | Hexadecimal, Base64, integers and keys. |
+| [GitHub Actions Troubleshooting](./troubleshooting/GitHub_Actions_Troubleshooting.md) | CI workflow diagnosis. |
+| [GitHub Markdown and Mathematics](./troubleshooting/GitHub_Markdown_and_Mathematics.md) | Markdown, math, diagrams and links. |
+| [Git and GitHub Basics](./troubleshooting/Git_and_GitHub_Basics.md) | Git, commits and repository publishing. |
+| [Large Integers and Performance](./troubleshooting/Large_Integers_and_Performance.md) | Slow calculations and integer limits. |
+| [Python Dependencies and Pip](./troubleshooting/Python_Dependencies_and_Pip.md) | pip and dependency management. |
+| [Python Errors and Exceptions](./troubleshooting/Python_Errors_and_Exceptions.md) | Tracebacks and exceptions. |
+| [Python Installation and PATH](./troubleshooting/Python_Installation_and_PATH.md) | Interpreter installation and PATH. |
+| [Reporting Bugs and Technical Issues](./troubleshooting/Reporting_Bugs_and_Technical_Issues.md) | Reproducible bug reporting. |
+| [Terminal and File Paths](./troubleshooting/Terminal_and_File_Paths.md) | Terminal navigation and hidden files. |
+
+[Complete Troubleshooting Index](./troubleshooting/README.md)
 
 These resources are designed to support all tools
 in this repository and can also be applied to
@@ -520,14 +600,22 @@ cryptography-tools/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── RSA/
 │   ├── README.md
 │   ├── rsa-breaker/
+│   │   └── rsa_breaker_study_guide.md
 │   ├── rsa-operations/
+│   │   └── study-guides/
 │   └── factorization/
+│       └── study-guides/
 ├── number-theory/
+│   └── study-guides/
 ├── Diffie-Hellman/
 ├── XOR/
+│   └── study-guides/
 ├── classical-ciphers/
 ├── symmetric-cryptography/
 ├── hashing/
@@ -618,7 +706,7 @@ exhaustively tested.
 
 ### Performance Benchmarking
 
-[Benchmark documentation](./benchmarks/README.md)
+[Benchmark documentation and report template](./benchmarks/README.md) | [Benchmark study guide](./benchmarks/factorization_benchmark_study_guide.md) | [Python utility](./benchmarks/factorization_benchmark.py)
 
 From the repository root:
 
@@ -630,13 +718,23 @@ Compare bounded Fermat, Pollard rho and Pollard p − 1 searches on sample integ
 
 ### Automated Testing
 
-[Test documentation](./tests/README.md)
+[Test documentation](./tests/README.md) | [Testing study guide](./tests/automated_testing_study_guide.md) | [Test report template](./tests/test_report_template.md) | [Development test results](./tests/development_test_results.txt)
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The suite checks selected mathematical functions and cipher round trips. Passing tests do not establish complete correctness or cryptographic security.
+The expanded suite targets all 27 tools with 46 planned test methods, including the original expansion tests. Earlier development results reported 41 passing tests against archived source and five RSA Breaker tests pending execution. Consult the development log and current GitHub Actions results for actual status. Passing tests do not establish complete correctness, full code coverage, or cryptographic security.
+
+### Continuous Integration
+
+[Workflow configuration](./.github/workflows/tests.yml) | [GitHub Actions runs](https://github.com/ghostparticle404/cryptography-tools/actions)
+
+The workflow is configured to run the test suite on Linux with Python 3.11 and 3.12 on pushes, pull requests, and manual dispatch. A successful live run has not yet been confirmed.
+
+### Testing and Benchmarking Resources
+
+Use the report templates to record inputs, environment, observed results, verification and limitations. Benchmark timings are not universal algorithm rankings.
 
 ---
 
@@ -699,7 +797,17 @@ concepts and practical challenges are explored.
 - [x] Performance benchmarking
 - [x] Automated testing
 
+- [x] RSA Breaker dual-input analysis (v1.1)
+- [x] Companion study guide library
+- [x] Expanded troubleshooting documentation
+- [x] Category-specific automated tests prepared
+- [x] Continuous integration configuration prepared
+
 ### Next Steps
+
+- [ ] Verify the first complete GitHub Actions run and resolve failures.
+- [ ] Audit internal links in relocated study guides and older practice modules.
+- [ ] Add repeated benchmark trials, statistics and export options.
 
 - [ ] Expand automated test coverage and edge-case validation.
 - [ ] Audit documentation links and command paths after repository reorganization.
