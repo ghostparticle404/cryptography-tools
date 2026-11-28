@@ -683,6 +683,18 @@ Key:        LEMONLEMONLE
 Plaintext:  ATTACKATDAWN
 ```
 
+### Handling Spaces and Special Characters
+
+The implementation preserves uppercase and lowercase
+letters, spaces, punctuation, numbers, and non-ASCII
+characters.
+
+Only ASCII alphabetic characters are transformed.
+
+The Vigenere keyword advances only when an ASCII
+letter is processed. Spaces, punctuation, numbers,
+and non-ASCII characters do not advance the key.
+
 ### Security Weakness
 
 Vigenere is more complex than a fixed-shift
